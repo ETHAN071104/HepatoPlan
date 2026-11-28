@@ -11,11 +11,9 @@ import {
   ExternalLink,
   Eye,
   FileText,
-  Globe,
   LayoutGrid,
   Play,
   RotateCcw,
-  Sliders,
 } from 'lucide-react';
 import {
   COMPETITORS,
@@ -1714,7 +1712,7 @@ export function Slide08Validation() {
 /* Slide 09 — YouTube Demo Walkthrough (Dedicated Video Slide)                */
 /* -------------------------------------------------------------------------- */
 export function Slide09DemoVideo() {
-  const { isStatic } = useSlideAnimation();
+  const { active, isStatic } = useSlideAnimation();
   const embedUrl = useMemo(() => toYouTubeEmbedUrl(DECK_CONFIG.youtubeUrl), []);
 
   const chapters = [
@@ -1777,7 +1775,7 @@ export function Slide09DemoVideo() {
           </div>
 
           <div className="relative aspect-video w-full bg-ink">
-            {embedUrl && !isStatic ? (
+            {embedUrl && active && !isStatic ? (
               <iframe
                 src={embedUrl}
                 title="HepatoPlan Demo Video"
@@ -1846,24 +1844,6 @@ export function Slide10TryOnline() {
     }
   };
 
-  const capabilities = [
-    {
-      Icon: Globe,
-      title: 'Zero Installation',
-      body: 'Opens instantly in any desktop browser—no hospital workstation or DICOM software required.',
-    },
-    {
-      Icon: Sliders,
-      title: 'Live Plane Slicing',
-      body: 'Orbit the 3D liver, shift the resection plane in real time, and inspect portal & hepatic vasculature.',
-    },
-    {
-      Icon: Boxes,
-      title: 'Instant FLR Comparison',
-      body: 'Quantify Resected Volume, Remaining Volume, and FLR % immediately across alternative plans.',
-    },
-  ];
-
   return (
     <SlideShell
       num="10"
@@ -1872,9 +1852,9 @@ export function Slide10TryOnline() {
       footnote="Deployed live on Vercel · Research prototype built by Kampung Team (University of Malaya)."
     >
       {/* Left CTA Column */}
-      <div className="col-span-12 @3xl:col-span-7 flex flex-col justify-center">
+      <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center">
         <Reveal i={0}>
-          <h2 className="headline m-0 max-w-[14ch]">
+          <h2 className="headline m-0 max-w-[13ch]">
             Try HepatoPlan <em className="italic text-accent">live online</em>.
           </h2>
         </Reveal>
@@ -1887,13 +1867,13 @@ export function Slide10TryOnline() {
           </p>
         </Reveal>
 
-        {/* Primary Functional Launch Button + Copy Link */}
-        <Reveal i={2} className="mt-8 flex flex-wrap items-center gap-3.5">
+        {/* Primary Functional Launch Button (keeps #plan link) + Copy Link */}
+        <Reveal i={2} className="mt-7 flex flex-wrap items-center gap-3">
           <a
             href={DECK_CONFIG.liveAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-paper no-underline shadow-[0_12px_36px_-8px_rgb(var(--accent)/0.65)] hover:brightness-110 transition-all"
+            className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-paper no-underline shadow-[0_12px_36px_-8px_rgb(var(--accent)/0.65)] hover:brightness-110 transition-all"
           >
             <span>Try Now Online</span>
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
@@ -1902,7 +1882,7 @@ export function Slide10TryOnline() {
           <button
             type="button"
             onClick={handleCopyUrl}
-            className="inline-flex items-center gap-2 rounded-full border border-rule bg-raised px-5 py-3.5 mono text-[12px] text-muted hover:text-paper hover:border-dot transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-rule bg-raised px-4 py-3 mono text-[12px] text-muted hover:text-paper hover:border-dot transition-colors cursor-pointer"
           >
             {copiedUrl ? (
               <>
@@ -1918,70 +1898,61 @@ export function Slide10TryOnline() {
           </button>
         </Reveal>
 
+        {/* Direct Homepage Link (https://hepato-plan.vercel.app/) */}
         <Reveal i={3} className="mt-5">
           <a
-            href={DECK_CONFIG.liveAppUrl}
+            href={DECK_CONFIG.liveHomeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mono text-[13px] text-muted hover:text-paper no-underline transition-colors"
           >
             <ExternalLink className="h-3.5 w-3.5 text-accent shrink-0" />
-            <span>{DECK_CONFIG.liveAppUrl}</span>
+            <span>{DECK_CONFIG.liveHomeUrl}</span>
           </a>
         </Reveal>
       </div>
 
-      {/* Right Interactive Browser Launch Card */}
-      <Reveal i={3} className="col-span-12 @3xl:col-span-5 self-center mt-8 @3xl:mt-0">
-        <div className="rounded-2xl border border-rule bg-raised/90 overflow-hidden shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)]">
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-rule bg-surface">
+      {/* Right Website Screenshot Preview inside Browser Frame */}
+      <Reveal i={3} className="col-span-12 @3xl:col-span-7 self-center mt-8 @3xl:mt-0">
+        <div className="rounded-2xl border border-rule bg-raised/90 overflow-hidden shadow-[0_36px_80px_-20px_rgba(0,0,0,0.7)]">
+          <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule bg-surface">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-dot" />
               <span className="h-2.5 w-2.5 rounded-full bg-dot" />
               <span className="h-2.5 w-2.5 rounded-full bg-dot" />
             </div>
             <a
-              href={DECK_CONFIG.liveAppUrl}
+              href={DECK_CONFIG.liveHomeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 truncate rounded-md border border-rule bg-ink px-3 py-1 mono text-[11px] text-paper/85 no-underline hover:border-accent/60 transition-colors"
             >
-              hepato-plan.vercel.app/#plan
+              hepato-plan.vercel.app
+            </a>
+            <a
+              href={DECK_CONFIG.liveAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 mono text-[11px] text-accent hover:text-paper no-underline transition-colors shrink-0"
+            >
+              <span>Open App</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <div className="p-5 space-y-4">
-            {capabilities.map((cap) => {
-              const Icon = cap.Icon;
-              return (
-                <div key={cap.title} className="flex items-start gap-3.5">
-                  <div className="h-9 w-9 rounded-lg border border-rule bg-ink text-accent flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon className="h-4 w-4" strokeWidth={1.7} />
-                  </div>
-                  <div>
-                    <h3 className="m-0 text-[14px] font-medium text-paper">{cap.title}</h3>
-                    <p className="m-0 mt-1 text-[12px] leading-[1.5] text-muted">{cap.body}</p>
-                  </div>
-                </div>
-              );
-            })}
-
-            <div className="pt-3 border-t border-rule flex items-center justify-between mono text-[11px]">
-              <span className="inline-flex items-center gap-2 text-muted">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                Live deployment ready
-              </span>
-              <a
-                href={DECK_CONFIG.liveAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-accent hover:text-paper no-underline transition-colors"
-              >
-                <span>Open App</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
+          <a
+            href={DECK_CONFIG.liveHomeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block bg-ink overflow-hidden"
+            aria-label="Open HepatoPlan live website"
+          >
+            <img
+              src="./hepatoplan-web-preview.png"
+              alt="HepatoPlan live web application screenshot showing See Beyond 2D. Plan in 3D and interactive 3D liver demo"
+              className="block w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+            />
+          </a>
         </div>
       </Reveal>
     </SlideShell>

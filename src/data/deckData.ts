@@ -40,6 +40,7 @@ export const DECK_CONFIG = {
   audienceLine:
     'Interactive 3D liver resection planning & voxel-accurate volumetric analysis',
   liveAppUrl: 'https://hepato-plan.vercel.app/#plan',
+  liveHomeUrl: 'https://hepato-plan.vercel.app/',
   /**
    * Paste the YouTube video ID (e.g. 'dQw4w9WgXcQ') or full YouTube URL here when ready.
    * When empty, Slide 09 displays a clean cinema-grade video placeholder frame.
