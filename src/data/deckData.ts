@@ -44,7 +44,7 @@ export const DECK_CONFIG = {
    * Paste the YouTube video ID (e.g. 'dQw4w9WgXcQ') or full YouTube URL here when ready.
    * When empty, Slide 09 displays a clean cinema-grade video placeholder frame.
    */
-  youtubeUrl: '',
+  youtubeUrl: 'https://youtu.be/wfvCGta6vrs',
   metaItems: [
     { label: 'TEAM', value: 'KAMPUNG TEAM (5)' },
     { label: 'DATASET', value: 'MSD TASK03 LIVER' },

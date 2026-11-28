@@ -1727,7 +1727,7 @@ export function Slide09DemoVideo() {
     <SlideShell
       num="09"
       eyebrow="DEMO WALKTHROUGH"
-      footnote="Full HD walkthrough video · Replace DECK_CONFIG.youtubeUrl in src/data/deckData.ts to embed the live YouTube link."
+      footnote="Full HD walkthrough video · Watch on YouTube: https://youtu.be/wfvCGta6vrs"
     >
       {/* Left Narrative + Video Chapters */}
       <div className="col-span-12 @3xl:col-span-4 flex flex-col justify-center">
