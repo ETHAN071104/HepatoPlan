@@ -24,38 +24,27 @@ export interface MathFormulaTier {
   description: string;
 }
 
-export interface TeamPod {
-  initials: string;
-  name: string;
-  role: string;
-  bio: string;
-  featured?: boolean;
-}
-
 export interface CompetitorPoint {
   name: string;
   x: number; // 0..1 left to right
   y: number; // 0..1 bottom to top
 }
 
-export interface FlrCurvePoint {
-  offsetMm: string;
-  label: string;
-  flr: number;
-  remnantCc: number;
-  resectedCc: number;
-  status: 'Safe' | 'Borderline' | 'High Risk';
-}
-
 export const DECK_CONFIG = {
   company: 'HepatoPlan',
   title: 'HepatoPlan — Pitch Deck',
   presenterTitle: 'HepatoPlan — Presenter',
-  targetTotalSeconds: 540,
+  targetTotalSeconds: 450,
   eyebrowTitle: 'NEXTHORIZON HACKATHON 2026 · UNIVERSITY OF MALAYA · RESEARCH PROTOTYPE',
   tagline: 'See Beyond 2D. Plan with 3D.',
   audienceLine:
     'Interactive 3D liver resection planning & voxel-accurate volumetric analysis',
+  liveAppUrl: 'https://hepato-plan.vercel.app/#plan',
+  /**
+   * Paste the YouTube video ID (e.g. 'dQw4w9WgXcQ') or full YouTube URL here when ready.
+   * When empty, Slide 09 displays a clean cinema-grade video placeholder frame.
+   */
+  youtubeUrl: '',
   metaItems: [
     { label: 'TEAM', value: 'KAMPUNG TEAM (5)' },
     { label: 'DATASET', value: 'MSD TASK03 LIVER' },
@@ -100,18 +89,6 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 3,
     num: '03',
-    eyebrow: 'OUR SOLUTION',
-    label: 'Our solution',
-    targetSeconds: 40,
-    notes: [
-      'Walk through the three core capabilities: Reconstruct, Resect, Quantify.',
-      'Map cleanly to the five-step clinical workflow: Select a CT case, Inspect 3D anatomy, Adjust the resection plane, Measure voxel volumes, and Compare alternative plans.',
-      'Transition directly into our live interactive 3D prototype on the next slide.',
-    ],
-  },
-  {
-    id: 4,
-    num: '04',
     eyebrow: 'INTERACTIVE PROTOTYPE',
     label: '3D Prototype',
     targetSeconds: 60,
@@ -122,8 +99,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 5,
-    num: '05',
+    id: 4,
+    num: '04',
     eyebrow: 'PLAN COMPARISON',
     label: 'Plan comparison',
     targetSeconds: 45,
@@ -134,8 +111,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 6,
-    num: '06',
+    id: 5,
+    num: '05',
     eyebrow: 'CORE SCIENCE',
     label: 'Core science',
     targetSeconds: 50,
@@ -146,8 +123,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 7,
-    num: '07',
+    id: 6,
+    num: '06',
     eyebrow: 'TECHNICAL ARCHITECTURE',
     label: 'Architecture',
     targetSeconds: 45,
@@ -157,20 +134,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 8,
-    num: '08',
-    eyebrow: 'VOLUMETRIC SENSITIVITY',
-    label: 'Volumetric sensitivity',
-    targetSeconds: 50,
-    notes: [
-      'Show how Future Liver Remnant (FLR %) responds continuously as the surgeon shifts the resection plane from Left Lateral (-58 mm) to Extended Right (+52 mm).',
-      'Point to the dashed 30% clinical safety threshold—hover along the curve to inspect exact remaining cc and resected cc at any millimeter offset.',
-      'Reiterate speed: voxel classification runs in under 16 ms so surgeons compare plans interactively without waiting for batch jobs.',
-    ],
-  },
-  {
-    id: 9,
-    num: '09',
+    id: 7,
+    num: '07',
     eyebrow: 'POSITIONING',
     label: 'Positioning',
     targetSeconds: 40,
@@ -181,8 +146,8 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
-    id: 10,
-    num: '10',
+    id: 8,
+    num: '08',
     eyebrow: 'VALIDATION STRATEGY',
     label: 'Validation strategy',
     targetSeconds: 45,
@@ -192,38 +157,39 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
   {
+    id: 9,
+    num: '09',
+    eyebrow: 'DEMO WALKTHROUGH',
+    label: 'YouTube demo',
+    targetSeconds: 45,
+    notes: [
+      'Play the recorded walkthrough video showing the end-to-end HepatoPlan experience from 3D anatomy inspection to real-time plane slicing and FLR comparison.',
+      'Highlight the three chapters: 3D mesh & vasculature inspection, interactive resection plane movement, and live voxel FLR safety assessment.',
+      'Transition naturally into the next slide so judges can try the live web application themselves.',
+    ],
+  },
+  {
+    id: 10,
+    num: '10',
+    eyebrow: 'LIVE WEB APPLICATION',
+    label: 'Try now online',
+    targetSeconds: 35,
+    notes: [
+      'Invite judges and audience members to launch HepatoPlan live in their own browser at https://hepato-plan.vercel.app/#plan.',
+      'Click the "Try Now Online" button directly from this slide to jump into the deployed interactive resection planner.',
+      'Emphasize zero downloads, zero clinical workstation setup—works immediately on any modern browser.',
+    ],
+  },
+  {
     id: 11,
     num: '11',
-    eyebrow: 'DEVELOPMENT ROADMAP',
-    label: 'Roadmap',
-    targetSeconds: 40,
-    notes: [
-      'Walk through the four-stage pathway from concept to clinical research: 01 Data Preparation, 02 3D Interaction, 03 Volumetric Computation, and 04 Validation and Demonstration.',
-      'Emphasize what is already live today (Stages 01 and 02) and how Stages 03 and 04 bridge our browser prototype into rigorous phantom validation.',
-      'Call out the Research Prototype Notice clearly: HepatoPlan is built for academic exploration and hackathon demonstration, not clinical diagnosis.',
-    ],
-  },
-  {
-    id: 12,
-    num: '12',
-    eyebrow: 'MVP SCOPE & GUARDRAILS',
-    label: 'MVP scope',
-    targetSeconds: 40,
-    notes: [
-      'Be disciplined about hackathon scope: our MVP delivers four concrete capabilities—pre-processed CT case loading, rotatable 3D liver, adjustable resection plane, and live FLR comparison.',
-      'Explicitly state what we are NOT building in 72 hours: no training segmentation models from scratch, no hospital PACS integration, and no clinical diagnosis claims.',
-    ],
-  },
-  {
-    id: 13,
-    num: '13',
     eyebrow: 'THANK YOU',
     label: 'Thank you',
     targetSeconds: 20,
     notes: [
-      'Close with the core tagline: "See beyond 2D. Plan with 3D."',
-      'Invite judges to jump back to Slide 04 to test the live 3D resection workspace firsthand.',
-      'Remind judges that HepatoPlan is a research-oriented academic prototype built by Kampung Team at University of Malaya.',
+      'Close cleanly with the core tagline: "See beyond 2D. Plan with 3D."',
+      'Invite Q&A and remind judges they can copy the team contact email directly from this slide.',
+      'Reiterate that HepatoPlan is a research-oriented academic prototype built by Kampung Team at University of Malaya.',
     ],
   },
 ];
@@ -309,72 +275,9 @@ export const MATH_FORMULAS: MathFormulaTier[] = [
   },
 ];
 
-export const FLR_SENSITIVITY_SERIES: FlrCurvePoint[] = [
-  { offsetMm: '-58 mm', label: '-58', flr: 68.0, remnantCc: 986, resectedCc: 464, status: 'Safe' },
-  { offsetMm: '-48 mm', label: '-48', flr: 62.4, remnantCc: 905, resectedCc: 545, status: 'Safe' },
-  { offsetMm: '-36 mm', label: '-36', flr: 56.1, remnantCc: 813, resectedCc: 637, status: 'Safe' },
-  { offsetMm: '-24 mm', label: '-24', flr: 50.2, remnantCc: 728, resectedCc: 722, status: 'Safe' },
-  { offsetMm: '-12 mm', label: '-12', flr: 44.2, remnantCc: 641, resectedCc: 809, status: 'Safe' },
-  { offsetMm: '-7 mm', label: '-7', flr: 41.0, remnantCc: 595, resectedCc: 855, status: 'Safe' },
-  { offsetMm: '+4 mm', label: '+4', flr: 36.4, remnantCc: 528, resectedCc: 922, status: 'Safe' },
-  { offsetMm: '+12 mm', label: '+12', flr: 31.8, remnantCc: 461, resectedCc: 989, status: 'Safe' },
-  { offsetMm: '+18 mm', label: '+18', flr: 26.6, remnantCc: 386, resectedCc: 1064, status: 'Borderline' },
-  { offsetMm: '+28 mm', label: '+28', flr: 23.9, remnantCc: 347, resectedCc: 1103, status: 'Borderline' },
-  { offsetMm: '+42 mm', label: '+42', flr: 21.5, remnantCc: 312, resectedCc: 1138, status: 'High Risk' },
-  { offsetMm: '+52 mm', label: '+52', flr: 17.8, remnantCc: 258, resectedCc: 1192, status: 'High Risk' },
-];
-
 export const COMPETITORS: CompetitorPoint[] = [
   { name: 'Manual 2D PACS viewers', x: 0.16, y: 0.22 },
   { name: 'Offline Python research scripts', x: 0.44, y: 0.34 },
   { name: 'Hospital 3D radiology workstations', x: 0.22, y: 0.74 },
   { name: 'Generic WebGL mesh viewers', x: 0.78, y: 0.30 },
-];
-
-export const TEAM_PODS: TeamPod[] = [
-  {
-    initials: 'MI',
-    name: 'Medical Imaging',
-    role: 'CT & PREPROCESSING',
-    bio: 'Curates MSD Task03 Liver NIfTI volumes, normalizes affine headers, and extracts clean parenchyma & lesion masks.',
-    featured: true,
-  },
-  {
-    initials: '3D',
-    name: '3D Visualization',
-    role: 'REACT & THREE.JS',
-    bio: 'Builds the frosted X-ray liver renderer, vascular tree overlays, orbit camera, and interactive resection plane widget.',
-  },
-  {
-    initials: 'VE',
-    name: 'Volumetry Engine',
-    role: 'TYPESCRIPT & MATH',
-    bio: 'Implements half-space plane classification, affine determinant scaling, and real-time FLR computation in the browser.',
-  },
-  {
-    initials: 'QA',
-    name: 'Geometry & Validation',
-    role: 'ACCURACY BENCHMARKS',
-    bio: 'Runs synthetic phantom tests, anisotropic spacing checks, tumor exclusion verification, and mesh–voxel alignment.',
-  },
-  {
-    initials: 'UX',
-    name: 'Clinical UX & Demo',
-    role: 'WORKFLOW & PITCH',
-    bio: 'Designs the 5-step surgical flow, side-by-side plan comparison presets, and NextHorizon Hackathon presentation.',
-  },
-];
-
-export const ROADMAP_PHASES = [
-  { phase: '01 DATA', label: '100%', numeric: 100, hatched: false },
-  { phase: '02 3D UI', label: '100%', numeric: 100, hatched: false },
-  { phase: '03 VOXEL', label: '85%', numeric: 85, hatched: true },
-  { phase: '04 DEMO', label: '65%', numeric: 65, hatched: true },
-];
-
-export const MVP_SPRINT_ALLOCATION = [
-  { label: 'Interactive 3D Liver & Plane UI', pct: 35, swatchClass: 'bg-accent' },
-  { label: 'Voxel Volumetry & FLR Engine', pct: 30, swatchClass: 'bg-paper/70' },
-  { label: 'CT Preprocessing & Marching Cubes', pct: 20, swatchClass: 'bg-stone' },
-  { label: 'Validation & Side-by-Side Compare', pct: 15, swatchClass: 'bg-dot' },
 ];

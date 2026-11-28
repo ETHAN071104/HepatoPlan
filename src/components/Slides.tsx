@@ -2,29 +2,27 @@ import React, { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowUpRight,
   Box,
   Boxes,
-  Calculator,
   Check,
   Copy,
   Database,
+  ExternalLink,
   Eye,
   FileText,
-  Flag,
+  Globe,
   LayoutGrid,
+  Play,
   RotateCcw,
-  ScanLine,
-  Scissors,
+  Sliders,
 } from 'lucide-react';
 import {
   COMPETITORS,
   DECK_CONFIG,
-  FLR_SENSITIVITY_SERIES,
   MATH_FORMULAS,
-  MVP_SPRINT_ALLOCATION,
   PLAN_FILTERS,
   RESECTION_PLANS,
-  ROADMAP_PHASES,
 } from '../data/deckData';
 import {
   LiverViewport3D,
@@ -33,13 +31,27 @@ import {
 } from './LiverViewport3D';
 import {
   CountUp,
-  EASE_DRAW,
   EASE_OUT,
   Reveal,
   SlideShell,
   WindowDeco,
   useSlideAnimation,
 } from './MotionPrimitives';
+
+/**
+ * Extracts a clean YouTube embed URL from either a raw 11-char video ID or any YouTube watch/share/embed URL.
+ */
+function toYouTubeEmbedUrl(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+    return `https://www.youtube.com/embed/${trimmed}?rel=0`;
+  }
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
+}
 
 /* -------------------------------------------------------------------------- */
 /* Slide 01 — Title (with Live Rotating Anatomical 3D Liver & Red Cut)        */
@@ -176,13 +188,11 @@ export function Slide01Title() {
             backgroundSize: '36px 36px',
           }}
         >
-          {/* Medical HUD Corner Reticles */}
           <span className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-paper/35 rounded-tl-[4px]" />
           <span className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-paper/35 rounded-tr-[4px]" />
           <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-paper/35 rounded-bl-[4px]" />
           <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-paper/35 rounded-br-[4px]" />
 
-          {/* Top-left anatomy label */}
           <div className="pointer-events-none absolute top-4 left-5 z-10">
             <div className="mono text-[10px] uppercase tracking-[0.12em] text-paper/90">
               Anatomical 3D Liver
@@ -192,12 +202,10 @@ export function Slide01Title() {
             </div>
           </div>
 
-          {/* Top-right interactive badge */}
           <div className="pointer-events-none absolute top-4 right-5 z-10 rounded-full border border-rule bg-ink/80 px-2.5 py-1 mono text-[9px] uppercase tracking-[0.12em] text-muted">
             LIVE 3D · DRAG TO ORBIT
           </div>
 
-          {/* Live Three.js Rotating Liver */}
           <LiverViewport3D
             variant="hero"
             planeOffset={-0.08}
@@ -207,7 +215,6 @@ export function Slide01Title() {
             cameraZ={4.15}
           />
 
-          {/* Bottom Callouts */}
           <div className="pointer-events-none absolute bottom-4 left-5 z-10">
             <div className="mono text-[10px] text-accent">Resection plane</div>
             <div className="mono text-[10px] text-faint">(V − P) · N = 0</div>
@@ -233,7 +240,6 @@ export function Slide02Problem() {
       eyebrow="THE CHALLENGE"
       footnote="Simulated resection comparison on a 1,450 cc reference liver case; ≥30% FLR clinical safety benchmark."
     >
-      {/* Top Row: Editorial Headline + Compact Metric Strip */}
       <div className="col-span-12 @3xl:col-span-7 flex flex-col justify-center">
         <Reveal i={0}>
           <h2
@@ -293,9 +299,7 @@ export function Slide02Problem() {
         </div>
       </div>
 
-      {/* Bottom Row: Two Crisp Visual Comparison Diagrams (Image 2 Concept) */}
       <div className="col-span-12 mt-5 @3xl:mt-6 grid grid-cols-1 @3xl:grid-cols-2 gap-5">
-        {/* Card 1: From 2D Imaging to 3D Anatomy */}
         <Reveal i={3} className="rounded-xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2 mb-2">
             <h3 className="m-0 text-[15px] @3xl:text-[16px] font-medium text-paper">
@@ -312,18 +316,13 @@ export function Slide02Problem() {
             role="img"
             aria-label="Stacked 2D axial CT slices transforming into a 3D triangulated surface mesh of a human liver"
           >
-            {/* Stacked 2D CT Axial Slices */}
             <g transform="translate(14, 10)">
               <rect x="0" y="0" width="90" height="78" rx="9" fill="rgb(var(--ink))" stroke="rgb(var(--paper) / 0.2)" strokeWidth="1.2" />
               <ellipse cx="45" cy="39" rx="28" ry="20" fill="rgb(var(--paper) / 0.05)" stroke="rgb(var(--paper) / 0.24)" />
-
               <rect x="18" y="14" width="90" height="78" rx="9" fill="rgb(var(--surface))" stroke="rgb(var(--paper) / 0.25)" strokeWidth="1.2" />
               <ellipse cx="63" cy="53" rx="29" ry="21" fill="rgb(var(--paper) / 0.06)" stroke="rgb(var(--paper) / 0.28)" />
-
               <rect x="36" y="28" width="90" height="78" rx="9" fill="rgb(var(--surface))" stroke="rgb(var(--paper) / 0.34)" strokeWidth="1.3" />
               <ellipse cx="81" cy="67" rx="30" ry="22" fill="rgb(var(--paper) / 0.07)" stroke="rgb(var(--paper) / 0.34)" />
-
-              {/* Front Active CT Slice */}
               <rect x="54" y="42" width="96" height="84" rx="10" fill="rgb(var(--well))" stroke="rgb(var(--paper) / 0.6)" strokeWidth="1.5" />
               <ellipse cx="102" cy="84" rx="33" ry="24" fill="rgb(var(--paper) / 0.08)" stroke="rgb(var(--paper) / 0.42)" />
               <path
@@ -335,13 +334,11 @@ export function Slide02Problem() {
               <circle cx="94" cy="82" r="5" fill="rgb(var(--overtime))" />
             </g>
 
-            {/* Arrow */}
             <g transform="translate(190, 82)">
               <line x1="0" y1="0" x2="46" y2="0" stroke="rgb(var(--paper) / 0.55)" strokeWidth="1.5" />
               <path d="M39 -6 L47 0 L39 6" fill="none" stroke="rgb(var(--paper) / 0.8)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </g>
 
-            {/* Anatomically Accurate 3D Wireframe Liver Mesh */}
             <g transform="translate(258, 12)">
               <path
                 d="M18 92 C14 44, 52 12, 118 16 C168 19, 218 40, 218 58 C218 76, 178 86, 144 102 C108 120, 84 140, 50 138 C26 136, 20 116, 18 92 Z"
@@ -375,7 +372,6 @@ export function Slide02Problem() {
           </p>
         </Reveal>
 
-        {/* Card 2: Different Resection Plans, Different Outcomes */}
         <Reveal i={4} className="rounded-xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2 mb-2">
             <h3 className="m-0 text-[15px] @3xl:text-[16px] font-medium text-paper">
@@ -387,17 +383,14 @@ export function Slide02Problem() {
           </div>
 
           <div className="grid grid-cols-2 gap-4 items-center">
-            {/* Plan A: Standard Cut */}
             <div className="text-center">
               <svg viewBox="0 0 215 128" className="w-full h-[105px] @3xl:h-[118px]">
-                {/* Resected Left Half (Red) */}
                 <path
                   d="M20 72 C18 36, 48 14, 106 16 L84 110 C54 122, 22 104, 20 72 Z"
                   fill="rgb(var(--overtime) / 0.34)"
                   stroke="rgb(var(--overtime) / 0.85)"
                   strokeWidth="1.3"
                 />
-                {/* Healthy Remaining Right Half (Cobalt) */}
                 <path
                   d="M106 16 C150 19, 194 36, 194 52 C194 68, 158 76, 130 90 C114 98, 98 106, 84 110 Z"
                   fill="rgb(var(--accent) / 0.24)"
@@ -411,10 +404,8 @@ export function Slide02Problem() {
               <div className="mono text-[11px] text-accent mt-0.5">Remnant FLR: 44.2% (Safe)</div>
             </div>
 
-            {/* Plan B: Extended Cut */}
             <div className="text-center">
               <svg viewBox="0 0 215 128" className="w-full h-[105px] @3xl:h-[118px]">
-                {/* Larger Resected Bulk (Red, separated) */}
                 <g transform="translate(-5, 0)">
                   <path
                     d="M20 72 C18 36, 48 14, 134 22 L114 98 C82 118, 22 106, 20 72 Z"
@@ -424,7 +415,6 @@ export function Slide02Problem() {
                   />
                   <circle cx="58" cy="56" r="8" fill="rgb(var(--overtime))" />
                 </g>
-                {/* Small Remnant Piece */}
                 <g transform="translate(8, 2)">
                   <path
                     d="M138 24 C170 30, 194 40, 194 52 C194 66, 162 76, 134 90 L118 96 Z"
@@ -450,107 +440,7 @@ export function Slide02Problem() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 03 — Our Solution                                                    */
-/* -------------------------------------------------------------------------- */
-export function Slide03Solution() {
-  const { active, isStatic, runKey } = useSlideAnimation();
-  const steps = [
-    {
-      num: '01',
-      title: 'Reconstruct',
-      body: 'Convert segmented CT liver volumes into interactive 3D surface meshes revealing parenchyma, lesions, and vascular trees.',
-      Icon: ScanLine,
-    },
-    {
-      num: '02',
-      title: 'Resect',
-      body: 'Orbit, zoom, toggle anatomical layers, and slide or angle the 3D resection plane freely across candidate trajectories.',
-      Icon: Scissors,
-    },
-    {
-      num: '03',
-      title: 'Quantify',
-      body: 'Compute voxel-accurate Resected Volume, Remaining Volume, and FLR % instantly—comparing alternative plans side by side.',
-      Icon: Calculator,
-    },
-  ];
-
-  return (
-    <SlideShell num="03" eyebrow="OUR SOLUTION">
-      <div className="col-span-12 @3xl:col-span-9">
-        <Reveal i={0}>
-          <h2 className="headline m-0">
-            HepatoPlan turns liver CT scans into 3D surgical plans.
-          </h2>
-        </Reveal>
-        <Reveal i={1} className="mt-4">
-          <p className="body-copy m-0">
-            Combining Medical Imaging, Computer Vision, 3D Reconstruction, and
-            Computational Geometry inside one browser workspace.
-          </p>
-        </Reveal>
-      </div>
-
-      <div className="col-span-12 mt-8 @3xl:mt-9 relative">
-        {/* Connecting accent line across steps on wide screens */}
-        <div
-          className="hidden @3xl:block absolute left-[22px] top-[46px] h-px overflow-hidden pointer-events-none z-0"
-          style={{ width: 'calc(66.667% + 21.33px)' }}
-          aria-hidden="true"
-        >
-          {isStatic ? (
-            <div className="h-px w-full bg-accent" />
-          ) : (
-            <motion.div
-              key={`${runKey}-line`}
-              className="h-px w-full bg-accent origin-left"
-              initial={{ scaleX: 0 }}
-              animate={active ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{
-                duration: 0.9,
-                ease: EASE_OUT,
-                delay: active ? 0.9 : 0,
-              }}
-            />
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-8 relative z-10">
-          {steps.map((step, s) => {
-            const Icon = step.Icon;
-            return (
-              <Reveal key={step.num} i={2 + s} className="border-t border-rule pt-6">
-                <div className="flex items-center gap-4">
-                  <div className="h-[44px] w-[44px] rounded-[6px] border border-rule bg-ink text-accent flex items-center justify-center shrink-0">
-                    <Icon className="h-5 w-5" strokeWidth={1.6} />
-                  </div>
-                  <span className="mono text-[13px] text-muted bg-ink pr-2 tracking-[0.12em]">
-                    {step.num}
-                  </span>
-                </div>
-                <h3 className="mt-5 mb-2 text-[20px] @3xl:text-[22px] font-medium text-paper tracking-[-0.01em]">
-                  {step.title}
-                </h3>
-                <p className="m-0 text-[14px] @3xl:text-[15px] leading-[1.5] text-muted max-w-[34ch]">
-                  {step.body}
-                </p>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-
-      <Reveal i={5} className="col-span-12 mt-7 @3xl:mt-8">
-        <p className="m-0 mono text-[13px] text-muted">
-          5-step workflow: 1. Select → 2. Inspect → 3. Adjust → 4. Measure → 5. Compare.
-        </p>
-      </Reveal>
-    </SlideShell>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Slide 04 — Interactive 3D Prototype Workspace (NEW Live Three.js Demo)     */
+/* Slide 03 — Interactive 3D Prototype Workspace (Live Three.js Demo)         */
 /* -------------------------------------------------------------------------- */
 const SURGICAL_PRESETS = {
   right: { label: 'Right Hepatectomy', offset: -0.06, angle: 8 },
@@ -560,7 +450,7 @@ const SURGICAL_PRESETS = {
 
 type PresetKey = keyof typeof SURGICAL_PRESETS;
 
-export function Slide04Prototype() {
+export function Slide03Prototype() {
   const [preset, setPreset] = useState<PresetKey | 'custom'>('right');
   const [planeOffset, setPlaneOffset] = useState(-0.06);
   const [planeAngle, setPlaneAngle] = useState(8);
@@ -573,7 +463,6 @@ export function Slide04Prototype() {
   const [autoRotate, setAutoRotate] = useState(true);
   const [cameraZ, setCameraZ] = useState(4.6);
 
-  // Sample exact interior voxels once for live d = (V - P) · N calculation
   const voxels = useMemo(() => sampleLiverVoxels(), []);
   const metrics = useMemo(
     () => computeVoxelVolumetrics(voxels, planeOffset, planeAngle, 1450),
@@ -603,11 +492,10 @@ export function Slide04Prototype() {
 
   return (
     <SlideShell
-      num="04"
+      num="03"
       eyebrow="INTERACTIVE PROTOTYPE"
       footnote="Live WebGL prototype: real-time half-space clipping (red = resected, d < 0) & TypeScript voxel FLR computation."
     >
-      {/* Compact Header + Surgical Preset Buttons */}
       <div className="col-span-12 flex flex-col gap-3 @3xl:flex-row @3xl:items-end @3xl:justify-between">
         <Reveal i={0}>
           <h2
@@ -639,7 +527,6 @@ export function Slide04Prototype() {
         </Reveal>
       </div>
 
-      {/* Main 3-Column Workstation Shell */}
       <Reveal
         i={2}
         className="col-span-12 mt-4 rounded-2xl border border-rule bg-raised/90 p-3 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)]"
@@ -754,7 +641,6 @@ export function Slide04Prototype() {
 
           {/* CENTER: Live 3D Three.js Anatomical Liver Viewport */}
           <div className="@3xl:col-span-6 relative rounded-xl border border-rule bg-ink overflow-hidden flex flex-col justify-between h-[340px] @3xl:h-[420px]">
-            {/* Corner reticles */}
             <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-paper/30 rounded-tl-[3px] z-10" />
             <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-paper/30 rounded-tr-[3px] z-10" />
             <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-paper/30 rounded-bl-[3px] z-10" />
@@ -780,7 +666,6 @@ export function Slide04Prototype() {
               />
             </div>
 
-            {/* Bottom Viewport Pill Controls */}
             <div
               className="relative z-10 px-3 pb-3 flex flex-wrap items-center justify-center gap-1.5"
               onPointerDown={(e) => e.stopPropagation()}
@@ -863,7 +748,6 @@ export function Slide04Prototype() {
                 </div>
               </div>
 
-              {/* FLR % Hero Readout */}
               <div className="pt-1">
                 <div className="flex items-center justify-between gap-1">
                   <span className="mono text-[10px] uppercase tracking-[0.1em] text-muted">
@@ -887,7 +771,6 @@ export function Slide04Prototype() {
               </div>
             </div>
 
-            {/* Bottom Voxel Diagnostics */}
             <div className="border-t border-rule pt-2.5 flex items-center justify-between mono text-[10px] text-faint">
               <span>Tumor capture</span>
               <span className={metrics.tumorCapturedPct === 100 ? 'text-paper' : 'text-overtime'}>
@@ -902,9 +785,9 @@ export function Slide04Prototype() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 05 — Plan Comparison Workspace                                       */
+/* Slide 04 — Plan Comparison Workspace                                       */
 /* -------------------------------------------------------------------------- */
-export function Slide05Product() {
+export function Slide04Product() {
   const { active, isStatic, runKey } = useSlideAnimation();
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'safe' | 'borderline' | 'high'>('all');
   const [filterInteracted, setFilterInteracted] = useState(false);
@@ -922,7 +805,6 @@ export function Slide05Product() {
 
   const windowContent = (
     <div className="rounded-[14px] border border-rule bg-raised shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] overflow-hidden">
-      {/* Window titlebar */}
       <div className="relative flex items-center px-4 py-3 border-b border-rule">
         <div className="flex items-center gap-2" aria-hidden="true">
           <span className="h-2 w-2 rounded-full bg-dot" />
@@ -934,7 +816,6 @@ export function Slide05Product() {
         </span>
       </div>
 
-      {/* Interactive Filter pills */}
       <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-b border-rule">
         {PLAN_FILTERS.map((f) => {
           const isActive = selectedFilter === f.id;
@@ -961,7 +842,6 @@ export function Slide05Product() {
         })}
       </div>
 
-      {/* Table */}
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead>
@@ -1090,7 +970,6 @@ export function Slide05Product() {
         </table>
       </div>
 
-      {/* Footer */}
       <div className="flex items-center justify-between px-4 py-3 mono text-[12px]">
         <span className="text-muted">Plan A vs Plan B delta</span>
         <span className="tabular text-paper font-medium">+283 cc (+19.5% FLR)</span>
@@ -1099,7 +978,7 @@ export function Slide05Product() {
   );
 
   return (
-    <SlideShell num="05" eyebrow="PLAN COMPARISON">
+    <SlideShell num="04" eyebrow="PLAN COMPARISON">
       <div className="col-span-12 @3xl:col-span-4 flex flex-col justify-center">
         <Reveal i={0}>
           <h2 className="headline m-0">One workspace to compare resection plans.</h2>
@@ -1142,9 +1021,9 @@ export function Slide05Product() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 06 — Core Science (Meshes vs. Voxels + Isometric Lattice SVG)        */
+/* Slide 05 — Core Science (Meshes vs. Voxels + Isometric Lattice SVG)        */
 /* -------------------------------------------------------------------------- */
-export function Slide06Science() {
+export function Slide05Science() {
   const { active, isStatic, runKey } = useSlideAnimation();
 
   const voxels = useMemo(() => {
@@ -1204,7 +1083,7 @@ export function Slide06Science() {
 
   return (
     <SlideShell
-      num="06"
+      num="05"
       eyebrow="CORE SCIENCE"
       footnote="Dual-representation engine: Marching Cubes meshes for WebGL rendering, calibrated NIfTI voxels for measurement."
     >
@@ -1371,9 +1250,9 @@ export function Slide06Science() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 07 — Technical Architecture (6-Node Pipeline + Tech Badges)          */
+/* Slide 06 — Technical Architecture (6-Node Pipeline + Tech Badges)          */
 /* -------------------------------------------------------------------------- */
-export function Slide07Architecture() {
+export function Slide06Architecture() {
   const { active, isStatic, runKey } = useSlideAnimation();
 
   const nodes = [
@@ -1397,7 +1276,7 @@ export function Slide07Architecture() {
 
   return (
     <SlideShell
-      num="07"
+      num="06"
       eyebrow="TECHNICAL ARCHITECTURE"
       footnote="End-to-end pipeline: offline Python NIfTI processing paired with real-time WebGL visualization & TypeScript voxel volumetry."
     >
@@ -1409,7 +1288,6 @@ export function Slide07Architecture() {
         </Reveal>
       </div>
 
-      {/* 6 Connected Pipeline Cards (Reference Image 1) */}
       <div className="col-span-12 mt-10 @3xl:mt-14">
         <div className="grid grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-6 gap-4 items-stretch">
           {nodes.map((node, idx) => {
@@ -1438,7 +1316,6 @@ export function Slide07Architecture() {
                   {node.label}
                 </h3>
 
-                {/* Connecting arrow to next card on wide screens */}
                 {idx < nodes.length - 1 && (
                   <span
                     className="hidden @3xl:flex items-center justify-center absolute -right-[15px] top-1/2 -translate-y-1/2 z-10 text-muted"
@@ -1472,7 +1349,6 @@ export function Slide07Architecture() {
         </div>
       </div>
 
-      {/* Centered Technology Stack Pills */}
       <Reveal i={5} className="col-span-12 mt-9 @3xl:mt-11 flex flex-wrap items-center justify-center gap-3">
         {stack.map((tech) => (
           <span
@@ -1492,376 +1368,9 @@ export function Slide07Architecture() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 08 — Volumetric Sensitivity (Interactive Hover Crosshair Curve)      */
+/* Slide 07 — Positioning / Competition                                       */
 /* -------------------------------------------------------------------------- */
-export function Slide08Volumetry() {
-  const { active, isStatic, runKey } = useSlideAnimation();
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const svgRef = useRef<SVGSVGElement | null>(null);
-
-  const chart = useMemo(() => {
-    const W = 1200;
-    const H = 480;
-    const padL = 86;
-    const padR = 64;
-    const padT = 82;
-    const padB = 56;
-    const innerW = W - padL - padR;
-    const innerH = H - padT - padB;
-    const yMax = 80;
-
-    const points = FLR_SENSITIVITY_SERIES.map((d, idx) => {
-      const x = padL + (idx / (FLR_SENSITIVITY_SERIES.length - 1)) * innerW;
-      const y = padT + innerH - (d.flr / yMax) * innerH;
-      return { ...d, x, y };
-    });
-
-    const linePath = points
-      .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-      .join(' ');
-
-    const baselineY = padT + innerH;
-    const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(
-      1
-    )} ${baselineY} L ${points[0].x.toFixed(1)} ${baselineY} Z`;
-
-    const ticks = [0, 20, 40, 60, 80].map((v) => ({
-      v,
-      label: `${v}%`,
-      y: padT + innerH - (v / yMax) * innerH,
-    }));
-
-    const safeThresholdY = padT + innerH - (30 / yMax) * innerH;
-
-    return {
-      W,
-      H,
-      padL,
-      padR,
-      padT,
-      padB,
-      baselineY,
-      points,
-      linePath,
-      areaPath,
-      ticks,
-      safeThresholdY,
-    };
-  }, []);
-
-  const focusPt = chart.points[5];
-
-  const handlePointer = (e: React.PointerEvent<SVGSVGElement>) => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const ctm = svg.getScreenCTM();
-    let relX: number;
-    if (ctm) {
-      const pt = svg.createSVGPoint();
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      relX = pt.matrixTransform(ctm.inverse()).x;
-    } else {
-      const rect = svg.getBoundingClientRect();
-      relX = ((e.clientX - rect.left) / rect.width) * chart.W;
-    }
-    let best = 0;
-    let bestDist = Infinity;
-    chart.points.forEach((p, idx) => {
-      const dist = Math.abs(p.x - relX);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = idx;
-      }
-    });
-    setHoverIdx(best);
-  };
-
-  const activePoint = hoverIdx !== null ? chart.points[hoverIdx] : null;
-  const activeTooltipPos = useMemo(() => {
-    if (!activePoint || !svgRef.current) return null;
-    const svg = svgRef.current;
-    const ctm = svg.getScreenCTM();
-    const rect = svg.getBoundingClientRect();
-    if (ctm) {
-      const pt = svg.createSVGPoint();
-      pt.x = activePoint.x;
-      pt.y = activePoint.y;
-      const screenPt = pt.matrixTransform(ctm);
-      return {
-        left: `${screenPt.x - rect.left}px`,
-        top: `${Math.max(36, screenPt.y - rect.top - 14)}px`,
-      };
-    }
-    return {
-      left: `${(activePoint.x / chart.W) * 100}%`,
-      top: `${Math.max(12, (activePoint.y / chart.H) * 100 - 4)}%`,
-    };
-  }, [activePoint, chart.W, chart.H]);
-
-  const bottomKpis = [
-    { value: '1,450 cc', label: 'total segmented liver parenchyma' },
-    { value: '595 cc', label: 'remaining liver at standard cut (41.0% FLR)' },
-    { value: '<16 ms', label: 'real-time plane recomputation latency' },
-  ];
-
-  return (
-    <SlideShell
-      num="08"
-      eyebrow="VOLUMETRIC SENSITIVITY"
-      footnote="Interactive FLR % curve across resection plane offset (mm) on a 1,450 cc reference liver case. Hover to inspect."
-    >
-      <div className="col-span-12 @3xl:col-span-9">
-        <Reveal i={0}>
-          <h2 className="headline m-0">
-            Every millimeter of plane shift quantified in real time.
-          </h2>
-        </Reveal>
-      </div>
-
-      <Reveal i={1} y={0} className="col-span-12 mt-4 @3xl:mt-6 relative">
-        <div className="relative h-[240px] @3xl:h-[clamp(200px,30vh,380px)] w-full">
-          <svg
-            ref={svgRef}
-            viewBox={`0 0 ${chart.W} ${chart.H}`}
-            preserveAspectRatio="xMidYMid meet"
-            className="h-full w-full overflow-visible select-none touch-none"
-            onPointerMove={handlePointer}
-            onPointerDown={handlePointer}
-            onPointerLeave={() => setHoverIdx(null)}
-            role="img"
-            aria-label="Future Liver Remnant percentage curve across resection plane offset from -58 mm (68% FLR) to +52 mm (17.8% FLR)"
-          >
-            <defs>
-              <linearGradient id="flr-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgb(var(--accent))" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="rgb(var(--accent))" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-
-            {chart.ticks.map((t) => (
-              <g key={t.v}>
-                <line
-                  x1={chart.padL}
-                  x2={chart.W - chart.padR}
-                  y1={t.y}
-                  y2={t.y}
-                  stroke="rgb(var(--grid))"
-                  strokeWidth="1"
-                  strokeDasharray="4 4"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <text
-                  x={chart.padL - 16}
-                  y={t.y + 4}
-                  textAnchor="end"
-                  className="mono fill-faint text-[15px]"
-                >
-                  {t.label}
-                </text>
-              </g>
-            ))}
-
-            <line
-              x1={chart.padL}
-              x2={chart.W - chart.padR}
-              y1={chart.safeThresholdY}
-              y2={chart.safeThresholdY}
-              stroke="rgb(var(--overtime) / 0.7)"
-              strokeWidth="1.5"
-              strokeDasharray="6 4"
-              vectorEffect="non-scaling-stroke"
-            />
-            <text
-              x={chart.W - chart.padR}
-              y={chart.safeThresholdY - 10}
-              textAnchor="end"
-              className="mono fill-overtime text-[14px]"
-            >
-              30% SAFE FLR BENCHMARK
-            </text>
-
-            {chart.points.map((p) => (
-              <text
-                key={p.offsetMm}
-                x={p.x}
-                y={chart.H - 12}
-                textAnchor="middle"
-                className="mono fill-faint text-[14px]"
-              >
-                {p.label}
-              </text>
-            ))}
-
-            {isStatic ? (
-              <path d={chart.areaPath} fill="url(#flr-grad)" />
-            ) : (
-              <motion.path
-                key={`${runKey}-area`}
-                d={chart.areaPath}
-                fill="url(#flr-grad)"
-                initial={{ opacity: 0 }}
-                animate={active ? { opacity: 1 } : { opacity: 0 }}
-                transition={{
-                  duration: 0.6,
-                  ease: EASE_OUT,
-                  delay: active ? 1.2 : 0,
-                }}
-              />
-            )}
-
-            {isStatic ? (
-              <path
-                d={chart.linePath}
-                fill="none"
-                stroke="rgb(var(--accent))"
-                strokeWidth="2.5"
-                vectorEffect="non-scaling-stroke"
-              />
-            ) : (
-              <motion.path
-                key={`${runKey}-line`}
-                d={chart.linePath}
-                fill="none"
-                stroke="rgb(var(--accent))"
-                strokeWidth="2.5"
-                vectorEffect="non-scaling-stroke"
-                initial={{ pathLength: 0 }}
-                animate={active ? { pathLength: 1 } : { pathLength: 0 }}
-                transition={{
-                  duration: 1.4,
-                  ease: EASE_DRAW,
-                  delay: active ? 0.3 : 0,
-                }}
-              />
-            )}
-
-            {!isStatic && (
-              <motion.circle
-                key={`${runKey}-halo`}
-                cx={focusPt.x}
-                cy={focusPt.y}
-                r={14}
-                fill="rgb(var(--accent) / 0.25)"
-                style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={
-                  active
-                    ? { scale: [0.6, 1, 1, 1.8], opacity: [0, 1, 1, 0] }
-                    : { scale: 0.6, opacity: 0 }
-                }
-                transition={{
-                  duration: 1.6,
-                  ease: EASE_OUT,
-                  delay: active ? 1.7 : 0,
-                }}
-              />
-            )}
-
-            {isStatic ? (
-              <g>
-                <circle cx={focusPt.x} cy={focusPt.y} r={5.5} fill="rgb(var(--accent))" />
-                <text
-                  x={focusPt.x + 12}
-                  y={focusPt.y - 22}
-                  textAnchor="start"
-                  className="font-display fill-paper text-[38px]"
-                >
-                  41.0%
-                </text>
-              </g>
-            ) : (
-              <motion.g
-                key={`${runKey}-end`}
-                style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={active ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }}
-                transition={{
-                  duration: 0.35,
-                  ease: EASE_OUT,
-                  delay: active ? 1.7 : 0,
-                }}
-              >
-                <circle cx={focusPt.x} cy={focusPt.y} r={5.5} fill="rgb(var(--accent))" />
-                <text
-                  x={focusPt.x + 12}
-                  y={focusPt.y - 22}
-                  textAnchor="start"
-                  className="font-display fill-paper text-[38px]"
-                >
-                  41.0%
-                </text>
-              </motion.g>
-            )}
-
-            {activePoint && (
-              <g className="pointer-events-none">
-                <line
-                  x1={activePoint.x}
-                  x2={activePoint.x}
-                  y1={chart.padT}
-                  y2={chart.baselineY}
-                  stroke="rgb(var(--accent) / 0.5)"
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <circle
-                  cx={activePoint.x}
-                  cy={activePoint.y}
-                  r={6}
-                  fill="rgb(var(--paper))"
-                  stroke={
-                    activePoint.status === 'High Risk'
-                      ? 'rgb(var(--overtime))'
-                      : 'rgb(var(--accent))'
-                  }
-                  strokeWidth="2.5"
-                />
-              </g>
-            )}
-          </svg>
-
-          {activePoint && activeTooltipPos && (
-            <div
-              className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-md border border-rule bg-raised px-2.5 py-1.5 mono text-[12px] text-paper shadow-lg whitespace-nowrap"
-              style={activeTooltipPos}
-            >
-              Offset {activePoint.offsetMm} ·{' '}
-              <span
-                className={
-                  activePoint.status === 'High Risk' ? 'text-overtime' : 'text-accent'
-                }
-              >
-                {activePoint.flr.toFixed(1)}% FLR
-              </span>{' '}
-              ({activePoint.remnantCc} cc · {activePoint.status})
-            </div>
-          )}
-        </div>
-      </Reveal>
-
-      <div className="col-span-12 mt-6 @3xl:mt-8 grid grid-cols-1 @3xl:grid-cols-3 gap-6 @3xl:gap-8">
-        {bottomKpis.map((kpi, idx) => (
-          <Reveal key={kpi.label} i={2 + idx} className="border-t border-rule pt-4">
-            <div
-              className="font-display text-paper leading-none"
-              style={{ fontSize: 'clamp(32px, 3.6cqw, 56px)' }}
-            >
-              <CountUp value={kpi.value} duration={1.2} delay={0.3} />
-            </div>
-            <p className="mt-2 mb-0 mono text-[12px] text-muted">{kpi.label}</p>
-          </Reveal>
-        ))}
-      </div>
-    </SlideShell>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Slide 09 — Positioning / Competition                                       */
-/* -------------------------------------------------------------------------- */
-export function Slide09Competition() {
+export function Slide07Competition() {
   const { active, isStatic, runKey } = useSlideAnimation();
   const differentiators = [
     'Interactive 3D resection right in the browser',
@@ -1877,7 +1386,7 @@ export function Slide09Competition() {
   ];
 
   return (
-    <SlideShell num="09" eyebrow="POSITIONING">
+    <SlideShell num="07" eyebrow="POSITIONING">
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center">
         <Reveal i={0}>
           <h2 className="headline m-0">
@@ -2061,12 +1570,12 @@ export function Slide09Competition() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 10 — Validation Strategy (5 Scientific Diagram Cards — Image 2)      */
+/* Slide 08 — Validation Strategy (5 Scientific Diagram Cards)                */
 /* -------------------------------------------------------------------------- */
-export function Slide10Validation() {
+export function Slide08Validation() {
   return (
     <SlideShell
-      num="10"
+      num="08"
       eyebrow="VALIDATION STRATEGY"
       footnote="Verification suite designed for geometric rigor prior to any clinical research study."
     >
@@ -2081,9 +1590,7 @@ export function Slide10Validation() {
         </Reveal>
       </div>
 
-      {/* 5-Card Scientific Validation Grid */}
       <div className="col-span-12 mt-6 @3xl:mt-7 grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-3 gap-4">
-        {/* 1. Volume Consistency */}
         <Reveal i={1} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div>
             <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Volume Consistency</h3>
@@ -2113,7 +1620,6 @@ export function Slide10Validation() {
           </p>
         </Reveal>
 
-        {/* 2. Synthetic Shape Testing */}
         <Reveal i={2} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div>
             <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Synthetic Shape Testing</h3>
@@ -2135,7 +1641,6 @@ export function Slide10Validation() {
           </p>
         </Reveal>
 
-        {/* 3. Anisotropic Voxel Spacing */}
         <Reveal i={3} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div>
             <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Anisotropic Voxel Spacing</h3>
@@ -2160,7 +1665,6 @@ export function Slide10Validation() {
           </p>
         </Reveal>
 
-        {/* 4. Tumor Exclusion */}
         <Reveal i={4} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div>
             <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Tumor Exclusion</h3>
@@ -2177,7 +1681,6 @@ export function Slide10Validation() {
           </p>
         </Reveal>
 
-        {/* 5. Mesh–Voxel Alignment (2-column wide card) */}
         <Reveal i={5} className="@3xl:col-span-2 rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5">
           <div className="grid grid-cols-1 @xl:grid-cols-2 gap-5 items-center h-full">
             <div>
@@ -2208,89 +1711,101 @@ export function Slide10Validation() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 11 — Development Roadmap (4-Stage Timeline — Image 3)                */
+/* Slide 09 — YouTube Demo Walkthrough (Dedicated Video Slide)                */
 /* -------------------------------------------------------------------------- */
-export function Slide11DevelopmentRoadmap() {
-  const { active, isStatic, runKey } = useSlideAnimation();
+export function Slide09DemoVideo() {
+  const { isStatic } = useSlideAnimation();
+  const embedUrl = useMemo(() => toYouTubeEmbedUrl(DECK_CONFIG.youtubeUrl), []);
 
-  const stages = [
-    {
-      num: '01 / Data Preparation',
-      body: 'Curate abdominal CT datasets, standardize NIfTI headers, and extract clean liver & tumor segmentation masks.',
-      dotClass: 'bg-paper ring-4 ring-paper/15',
-      lineClass: 'bg-paper/35',
-    },
-    {
-      num: '02 / 3D Interaction',
-      body: 'Deliver Three.js anatomical layer inspection, real-time orbit controls, and adjustable resection plane widgets.',
-      dotClass: 'bg-accent ring-4 ring-accent/20',
-      lineClass: 'bg-accent/40',
-    },
-    {
-      num: '03 / Volumetric Computation',
-      body: 'Connect interactive plane transforms directly to the Python/NumPy voxel engine for live FLR calculation.',
-      dotClass: 'bg-paper/45 ring-4 ring-paper/10',
-      lineClass: 'bg-rule',
-    },
-    {
-      num: '04 / Validation and Demonstration',
-      body: 'Complete synthetic phantom testing, anisotropic spacing verification, and academic prototype demonstration.',
-      dotClass: 'bg-paper/25 ring-4 ring-paper/5',
-      lineClass: 'bg-rule/60',
-    },
+  const chapters = [
+    { num: '01', title: '3D Anatomy Inspection', detail: 'Explore liver parenchyma, lesion & vessels' },
+    { num: '02', title: 'Interactive Plane Slicing', detail: 'Adjust resection offset & angle in real time' },
+    { num: '03', title: 'Live Voxel FLR Metrics', detail: 'Compare safe vs. high-risk resection plans' },
   ];
 
   return (
-    <SlideShell num="11" eyebrow="DEVELOPMENT ROADMAP">
-      <div className="col-span-12">
+    <SlideShell
+      num="09"
+      eyebrow="DEMO WALKTHROUGH"
+      footnote="Full HD walkthrough video · Replace DECK_CONFIG.youtubeUrl in src/data/deckData.ts to embed the live YouTube link."
+    >
+      {/* Left Narrative + Video Chapters */}
+      <div className="col-span-12 @3xl:col-span-4 flex flex-col justify-center">
         <Reveal i={0}>
-          <h2 className="headline m-0 max-w-none">
-            From Concept to Clinical Research.
+          <h2 className="headline m-0">
+            Watch HepatoPlan <em className="italic text-accent">in action</em>.
           </h2>
         </Reveal>
+
+        <Reveal i={1} className="mt-4">
+          <p className="body-copy m-0 text-[14px] @3xl:text-[15px]">
+            A guided walkthrough from segmented CT volume to real-time 3D plane
+            resection and voxel-accurate FLR assessment.
+          </p>
+        </Reveal>
+
+        <div className="mt-6 border-b border-rule">
+          {chapters.map((ch, idx) => (
+            <Reveal
+              key={ch.num}
+              i={2 + idx}
+              className="border-t border-rule py-3 flex items-baseline gap-3"
+            >
+              <span className="mono text-[11px] text-accent shrink-0">{ch.num}</span>
+              <div>
+                <div className="text-[13px] @3xl:text-[14px] font-medium text-paper">
+                  {ch.title}
+                </div>
+                <div className="text-[12px] text-muted mt-0.5">{ch.detail}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
-      {/* 4-Stage Minimalist Horizontal Timeline (Reference Image 3) */}
-      <div className="col-span-12 mt-12 @3xl:mt-16 grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-4 gap-8">
-        {stages.map((st, idx) => (
-          <Reveal key={st.num} delay={0.18 + idx * 0.1} className="space-y-4">
-            <div className="flex items-center gap-3">
-              <span className={`h-3.5 w-3.5 rounded-full shrink-0 ${st.dotClass}`} />
-              {isStatic ? (
-                <div className={`flex-1 h-px ${st.lineClass}`} />
-              ) : (
-                <motion.div
-                  key={`${runKey}-rm-${idx}`}
-                  className={`flex-1 h-px origin-left ${st.lineClass}`}
-                  initial={{ scaleX: 0 }}
-                  animate={active ? { scaleX: 1 } : { scaleX: 0 }}
-                  transition={{
-                    duration: 0.55,
-                    ease: EASE_OUT,
-                    delay: active ? 0.4 + idx * 0.14 : 0,
-                  }}
-                />
-              )}
+      {/* Right Large 16:9 Cinema YouTube Container */}
+      <Reveal i={2} className="col-span-12 @3xl:col-span-8 self-center mt-8 @3xl:mt-0">
+        <div className="rounded-2xl border border-rule bg-raised/90 overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.65)]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-rule bg-surface">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-overtime" />
+              <span className="mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                YOUTUBE · HEPATOPLAN DEMO WALKTHROUGH
+              </span>
             </div>
+            <span className="mono text-[10px] text-faint">16:9 HD</span>
+          </div>
 
-            <h3 className="m-0 mono text-[13px] @3xl:text-[14px] font-medium text-paper tracking-[0.02em]">
-              {st.num}
-            </h3>
-
-            <p className="m-0 text-[13px] @3xl:text-[14px] leading-[1.6] text-muted">
-              {st.body}
-            </p>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Research Prototype Notice + Team Attribution */}
-      <Reveal i={6} className="col-span-12 mt-12 @3xl:mt-16 border-t border-rule pt-6 flex flex-col gap-3 @3xl:flex-row @3xl:items-end @3xl:justify-between">
-        <p className="m-0 text-[12px] @3xl:text-[13px] italic text-faint max-w-[74ch] leading-[1.6]">
-          Research Prototype Notice: HepatoPlan is a research-oriented prototype and proposed development pathway built for academic exploration and hackathon demonstration. It is not a clinically validated or regulatory-cleared surgical guidance system.
-        </p>
-        <div className="mono text-[11px] uppercase tracking-[0.12em] text-muted shrink-0">
-          Kampung Team · University of Malaya
+          <div className="relative aspect-video w-full bg-ink">
+            {embedUrl && !isStatic ? (
+              <iframe
+                src={embedUrl}
+                title="HepatoPlan Demo Video"
+                className="absolute inset-0 h-full w-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            ) : (
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 50% 45%, rgb(var(--accent) / 0.16), transparent 65%)',
+                }}
+              >
+                <div className="h-20 w-20 rounded-full border border-accent/60 bg-accent/15 text-paper flex items-center justify-center shadow-[0_0_48px_rgb(var(--accent)/0.4)]">
+                  <Play className="h-8 w-8 fill-paper text-paper ml-1" />
+                </div>
+                <div className="mt-6 font-display text-[32px] leading-tight text-paper">
+                  HepatoPlan — 3D Resection Demo
+                </div>
+                <p className="mt-2 mb-0 mono text-[12px] text-muted">
+                  YouTube video embed ready · awaiting video link
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </Reveal>
     </SlideShell>
@@ -2298,194 +1813,185 @@ export function Slide11DevelopmentRoadmap() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 12 — MVP Scope & Guardrails                                          */
+/* Slide 10 — Try Now Online (Functional Live App CTA Slide)                  */
 /* -------------------------------------------------------------------------- */
-export function Slide12Roadmap() {
-  const { active, isStatic, runKey } = useSlideAnimation();
-  const maxVal = 100;
-  const baselineY = 372.5;
-  const maxBarH = 265;
-  const barCenters = [88, 230, 372, 514];
-  const barW = 92;
+export function Slide10TryOnline() {
+  const [copiedUrl, setCopiedUrl] = useState(false);
+  const timerRef = useRef<number | null>(null);
 
-  const nonGoals = [
-    'No training segmentation models from scratch',
-    'No hospital PACS deployment or patient database',
-    'Research prototype — not for clinical diagnosis',
+  const handleCopyUrl = () => {
+    setCopiedUrl(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopiedUrl(false), 2000);
+
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = DECK_CONFIG.liveAppUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        // ignore
+      }
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(DECK_CONFIG.liveAppUrl).catch(fallback);
+    } else {
+      fallback();
+    }
+  };
+
+  const capabilities = [
+    {
+      Icon: Globe,
+      title: 'Zero Installation',
+      body: 'Opens instantly in any desktop browser—no hospital workstation or DICOM software required.',
+    },
+    {
+      Icon: Sliders,
+      title: 'Live Plane Slicing',
+      body: 'Orbit the 3D liver, shift the resection plane in real time, and inspect portal & hepatic vasculature.',
+    },
+    {
+      Icon: Boxes,
+      title: 'Instant FLR Comparison',
+      body: 'Quantify Resected Volume, Remaining Volume, and FLR % immediately across alternative plans.',
+    },
   ];
 
   return (
     <SlideShell
-      num="12"
-      eyebrow="MVP SCOPE & GUARDRAILS"
-      footnote="Research Prototype Notice: Built for academic exploration and hackathon demonstration—not a regulatory-cleared device."
+      num="10"
+      eyebrow="LIVE WEB APPLICATION"
+      background={<WindowDeco opacity={0.06} />}
+      footnote="Deployed live on Vercel · Research prototype built by Kampung Team (University of Malaya)."
     >
-      <div className="col-span-12 @3xl:col-span-10">
+      {/* Left CTA Column */}
+      <div className="col-span-12 @3xl:col-span-7 flex flex-col justify-center">
         <Reveal i={0}>
-          <h2 className="headline m-0">
-            Focused MVP for demo day, clear path to clinical research.
+          <h2 className="headline m-0 max-w-[14ch]">
+            Try HepatoPlan <em className="italic text-accent">live online</em>.
           </h2>
         </Reveal>
-      </div>
 
-      <div className="col-span-12 @3xl:col-span-6 mt-6 @3xl:mt-8 self-end">
-        <svg
-          viewBox="0 0 600 420"
-          className="w-full h-auto max-h-[330px] overflow-visible"
-          role="img"
-          aria-label="Roadmap milestone progress: 01 Data 100%, 02 3D UI 100%, 03 Voxel Engine 85%, 04 Demo & Validation 65%"
-        >
-          <defs>
-            <pattern
-              id="roadmap-hatch"
-              width="10"
-              height="10"
-              patternTransform="rotate(45 0 0)"
-              patternUnits="userSpaceOnUse"
-            >
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="10"
-                stroke="rgb(var(--accent) / 0.6)"
-                strokeWidth="3"
-              />
-            </pattern>
-          </defs>
+        <Reveal i={1} className="mt-5">
+          <p className="body-copy m-0">
+            Explore our deployed 3D hepatic resection planning workspace directly in
+            your browser—inspect patient anatomy, adjust cut trajectories, and test
+            real-time volumetric analysis yourself.
+          </p>
+        </Reveal>
 
-          <line
-            x1={20}
-            x2={580}
-            y1={baselineY}
-            y2={baselineY}
-            stroke="rgb(var(--rule))"
-            strokeWidth="1"
-          />
+        {/* Primary Functional Launch Button + Copy Link */}
+        <Reveal i={2} className="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href={DECK_CONFIG.liveAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-paper no-underline shadow-[0_12px_36px_-8px_rgb(var(--accent)/0.65)] hover:brightness-110 transition-all"
+          >
+            <span>Try Now Online</span>
+            <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+          </a>
 
-          {ROADMAP_PHASES.map((bar, idx) => {
-            const cx = barCenters[idx];
-            const h = (bar.numeric / maxVal) * maxBarH;
-            const y = baselineY - h;
-            const x = cx - barW / 2;
-
-            return (
-              <g key={bar.phase}>
-                {isStatic ? (
-                  <rect
-                    x={x}
-                    y={y}
-                    width={barW}
-                    height={h}
-                    fill={bar.hatched ? 'url(#roadmap-hatch)' : 'rgb(var(--accent))'}
-                    stroke={bar.hatched ? 'rgb(var(--accent) / 0.7)' : 'none'}
-                    strokeWidth={bar.hatched ? 1.5 : 0}
-                  />
-                ) : (
-                  <motion.rect
-                    key={`${runKey}-bar-${idx}`}
-                    x={x}
-                    y={y}
-                    width={barW}
-                    height={h}
-                    fill={bar.hatched ? 'url(#roadmap-hatch)' : 'rgb(var(--accent))'}
-                    stroke={bar.hatched ? 'rgb(var(--accent) / 0.7)' : 'none'}
-                    strokeWidth={bar.hatched ? 1.5 : 0}
-                    style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
-                    initial={{ scaleY: 0 }}
-                    animate={active ? { scaleY: 1 } : { scaleY: 0 }}
-                    transition={{
-                      duration: 0.8,
-                      ease: EASE_OUT,
-                      delay: active ? 0.45 + idx * 0.14 : 0,
-                    }}
-                  />
-                )}
-
-                <foreignObject x={cx - 65} y={y - 52} width={130} height={44}>
-                  <div className="flex items-end justify-center h-full font-display text-[34px] leading-none text-paper">
-                    <CountUp value={bar.label} duration={0.8} delay={0.45 + idx * 0.14} />
-                  </div>
-                </foreignObject>
-
-                <text
-                  x={cx}
-                  y={baselineY + 30}
-                  textAnchor="middle"
-                  className="mono fill-muted text-[13px] tracking-[0.12em]"
-                >
-                  {bar.phase}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      <div className="col-span-12 @3xl:col-span-5 @3xl:col-start-8 mt-8 self-end space-y-7">
-        <Reveal i={2}>
-          <div className="eyebrow mb-3">4 CORE MVP DELIVERABLES (EFFORT SPLIT)</div>
-          <div className="flex h-4 w-full overflow-hidden rounded-[2px] bg-track gap-px">
-            {MVP_SPRINT_ALLOCATION.map((seg, idx) =>
-              isStatic ? (
-                <div
-                  key={seg.label}
-                  className={`h-full ${seg.swatchClass}`}
-                  style={{ width: `${seg.pct}%` }}
-                />
-              ) : (
-                <motion.div
-                  key={`${runKey}-seg-${idx}`}
-                  className={`h-full origin-left ${seg.swatchClass}`}
-                  style={{ width: `${seg.pct}%` }}
-                  initial={{ scaleX: 0 }}
-                  animate={active ? { scaleX: 1 } : { scaleX: 0 }}
-                  transition={{
-                    duration: 0.35,
-                    ease: EASE_OUT,
-                    delay: active ? 0.7 + idx * 0.3 : 0,
-                  }}
-                />
-              )
+          <button
+            type="button"
+            onClick={handleCopyUrl}
+            className="inline-flex items-center gap-2 rounded-full border border-rule bg-raised px-5 py-3.5 mono text-[12px] text-muted hover:text-paper hover:border-dot transition-colors cursor-pointer"
+          >
+            {copiedUrl ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-accent" />
+                <span className="text-paper">Link Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                <span>Copy URL</span>
+              </>
             )}
+          </button>
+        </Reveal>
+
+        <Reveal i={3} className="mt-5">
+          <a
+            href={DECK_CONFIG.liveAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mono text-[13px] text-muted hover:text-paper no-underline transition-colors"
+          >
+            <ExternalLink className="h-3.5 w-3.5 text-accent shrink-0" />
+            <span>{DECK_CONFIG.liveAppUrl}</span>
+          </a>
+        </Reveal>
+      </div>
+
+      {/* Right Interactive Browser Launch Card */}
+      <Reveal i={3} className="col-span-12 @3xl:col-span-5 self-center mt-8 @3xl:mt-0">
+        <div className="rounded-2xl border border-rule bg-raised/90 overflow-hidden shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)]">
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-rule bg-surface">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-dot" />
+              <span className="h-2.5 w-2.5 rounded-full bg-dot" />
+              <span className="h-2.5 w-2.5 rounded-full bg-dot" />
+            </div>
+            <a
+              href={DECK_CONFIG.liveAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 truncate rounded-md border border-rule bg-ink px-3 py-1 mono text-[11px] text-paper/85 no-underline hover:border-accent/60 transition-colors"
+            >
+              hepato-plan.vercel.app/#plan
+            </a>
           </div>
 
-          <ul className="mt-4 mb-0 list-none p-0 space-y-2 text-[13px] @3xl:text-[14px]">
-            {MVP_SPRINT_ALLOCATION.map((seg) => (
-              <li key={seg.label} className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2.5 text-paper/90">
-                  <span className={`h-2.5 w-2.5 shrink-0 ${seg.swatchClass}`} />
-                  {seg.label}
-                </span>
-                <span className="mono tabular text-muted">{seg.pct}%</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          <div className="p-5 space-y-4">
+            {capabilities.map((cap) => {
+              const Icon = cap.Icon;
+              return (
+                <div key={cap.title} className="flex items-start gap-3.5">
+                  <div className="h-9 w-9 rounded-lg border border-rule bg-ink text-accent flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className="h-4 w-4" strokeWidth={1.7} />
+                  </div>
+                  <div>
+                    <h3 className="m-0 text-[14px] font-medium text-paper">{cap.title}</h3>
+                    <p className="m-0 mt-1 text-[12px] leading-[1.5] text-muted">{cap.body}</p>
+                  </div>
+                </div>
+              );
+            })}
 
-        <Reveal i={4}>
-          <div className="eyebrow mb-3">EXPLICIT HACKATHON SCOPE GUARDRAILS</div>
-          <ul className="m-0 list-none p-0 border-b border-rule">
-            {nonGoals.map((m) => (
-              <li
-                key={m}
-                className="border-t border-rule py-2.5 flex items-center gap-3 mono text-[12px] @3xl:text-[13px] text-paper/90"
+            <div className="pt-3 border-t border-rule flex items-center justify-between mono text-[11px]">
+              <span className="inline-flex items-center gap-2 text-muted">
+                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+                Live deployment ready
+              </span>
+              <a
+                href={DECK_CONFIG.liveAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-accent hover:text-paper no-underline transition-colors"
               >
-                <Flag className="h-3.5 w-3.5 text-accent shrink-0" strokeWidth={1.7} />
-                <span>{m}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
+                <span>Open App</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </SlideShell>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 13 — Thank You                                                       */
+/* Slide 11 — Thank You (Dedicated Closing Slide)                             */
 /* -------------------------------------------------------------------------- */
-export function Slide13ThankYou() {
+export function Slide11ThankYou() {
   const { active, isStatic, runKey } = useSlideAnimation();
   const [copied, setCopied] = useState(false);
 
@@ -2529,7 +2035,7 @@ export function Slide13ThankYou() {
 
   return (
     <SlideShell
-      num="13"
+      num="11"
       eyebrow="THANK YOU"
       background={<WindowDeco opacity={0.05} />}
       bottomSlot={
@@ -2633,15 +2139,13 @@ export function Slide13ThankYou() {
 export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide01Title,
   Slide02Problem,
-  Slide03Solution,
-  Slide04Prototype,
-  Slide05Product,
-  Slide06Science,
-  Slide07Architecture,
-  Slide08Volumetry,
-  Slide09Competition,
-  Slide10Validation,
-  Slide11DevelopmentRoadmap,
-  Slide12Roadmap,
-  Slide13ThankYou,
+  Slide03Prototype,
+  Slide04Product,
+  Slide05Science,
+  Slide06Architecture,
+  Slide07Competition,
+  Slide08Validation,
+  Slide09DemoVideo,
+  Slide10TryOnline,
+  Slide11ThankYou,
 ];
