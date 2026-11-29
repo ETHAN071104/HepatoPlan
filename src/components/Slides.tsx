@@ -7,13 +7,15 @@ import {
   Boxes,
   Check,
   Copy,
+  Cpu,
+  Crop,
   Database,
   ExternalLink,
-  Eye,
-  FileText,
-  LayoutGrid,
+  FileCheck2,
+  GitBranch,
   Play,
   RotateCcw,
+  Sparkles,
 } from 'lucide-react';
 import {
   COMPETITORS,
@@ -81,7 +83,6 @@ export function Slide01Title() {
         </Reveal>
       }
     >
-      {/* Left Editorial Typography */}
       <div className="col-span-12 @3xl:col-span-6 flex flex-col justify-center">
         <h1
           className="m-0 font-display font-normal leading-[0.92] tracking-[-0.02em] text-paper select-none flex items-baseline flex-wrap"
@@ -176,7 +177,6 @@ export function Slide01Title() {
         </Reveal>
       </div>
 
-      {/* Right Interactive 3D Rotating Anatomical Liver with Red Resection Clip */}
       <Reveal i={2} className="col-span-12 @3xl:col-span-6 self-center mt-6 @3xl:mt-0">
         <div
           className="relative h-[280px] @3xl:h-[410px] w-full rounded-2xl border border-rule bg-raised/55 overflow-hidden"
@@ -250,7 +250,7 @@ export function Slide02Problem() {
         </Reveal>
         <Reveal i={1} className="mt-3">
           <p className="body-copy m-0 max-w-[54ch] text-[14px] @3xl:text-[15px]">
-            Mentally reconstructing hepatic vessels and tumor margins from flat CT
+            Mentally reconstructing hepatic anatomy and tumour margins from flat CT
             slices makes pre-operative remnant volume estimation opaque—leaving
             patients exposed to post-hepatectomy liver failure when FLR drops below 30%.
           </p>
@@ -438,7 +438,7 @@ export function Slide02Problem() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 03 — Interactive 3D Prototype Workspace (Live Three.js Demo)         */
+/* Slide 03 — Introducing HepatoPlan (Live 3D Prototype Workspace)            */
 /* -------------------------------------------------------------------------- */
 const SURGICAL_PRESETS = {
   right: { label: 'Right Hepatectomy', offset: -0.06, angle: 8 },
@@ -482,7 +482,7 @@ export function Slide03Prototype() {
 
   const layerToggles = [
     { label: 'Liver Parenchyma', dot: 'bg-paper/80', checked: showLiver, set: setShowLiver },
-    { label: 'Target Tumor', dot: 'bg-overtime', checked: showTumor, set: setShowTumor },
+    { label: 'Target Tumour', dot: 'bg-overtime', checked: showTumor, set: setShowTumor },
     { label: 'Portal & Hepatic Vessels', dot: 'bg-accent', checked: showVessels, set: setShowVessels },
     { label: 'Resection Plane', dot: 'border border-accent bg-accent/30', checked: showPlane, set: setShowPlane },
     { label: 'Wireframe Mesh', dot: 'border border-muted', checked: showWireframe, set: setShowWireframe },
@@ -491,8 +491,8 @@ export function Slide03Prototype() {
   return (
     <SlideShell
       num="03"
-      eyebrow="INTERACTIVE PROTOTYPE"
-      footnote="Live WebGL prototype: real-time half-space clipping (red = resected, d < 0) & TypeScript voxel FLR computation."
+      eyebrow="INTRODUCING HEPATOPLAN"
+      footnote="Browser-based 3D planning workspace: real-time half-space clipping (red = removed, d < 0) & live voxel FLR readouts."
     >
       <div className="col-span-12 flex flex-col gap-3 @3xl:flex-row @3xl:items-end @3xl:justify-between">
         <Reveal i={0}>
@@ -530,7 +530,6 @@ export function Slide03Prototype() {
         className="col-span-12 mt-4 rounded-2xl border border-rule bg-raised/90 p-3 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)]"
       >
         <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-3">
-          {/* LEFT: Anatomy Layer Toggles & Plane Controls */}
           <div
             className="@3xl:col-span-3 rounded-xl border border-rule bg-ink/90 p-3.5 flex flex-col justify-between gap-4"
             onPointerDown={(e) => e.stopPropagation()}
@@ -637,7 +636,6 @@ export function Slide03Prototype() {
             </div>
           </div>
 
-          {/* CENTER: Live 3D Three.js Anatomical Liver Viewport */}
           <div className="@3xl:col-span-6 relative rounded-xl border border-rule bg-ink overflow-hidden flex flex-col justify-between h-[340px] @3xl:h-[420px]">
             <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-paper/30 rounded-tl-[3px] z-10" />
             <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-paper/30 rounded-tr-[3px] z-10" />
@@ -713,7 +711,6 @@ export function Slide03Prototype() {
             </div>
           </div>
 
-          {/* RIGHT: Live Voxel Volumetric Analysis Readout */}
           <div className="@3xl:col-span-3 rounded-xl border border-rule bg-ink/90 p-3.5 flex flex-col justify-between gap-3">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -727,21 +724,21 @@ export function Slide03Prototype() {
                 <div className="border-b border-rule pb-2">
                   <div className="mono text-[10px] text-muted">Total Parenchyma</div>
                   <div className="font-display text-[28px] leading-none text-paper tabular mt-0.5">
-                    {metrics.totalCc.toLocaleString()} cc
+                    {metrics.totalCc.toLocaleString()} mL
                   </div>
                 </div>
 
                 <div className="border-b border-rule pb-2">
-                  <div className="mono text-[10px] text-overtime">Resected Volume (Red)</div>
+                  <div className="mono text-[10px] text-overtime">Removed Volume (Red)</div>
                   <div className="font-display text-[28px] leading-none text-overtime tabular mt-0.5">
-                    {metrics.resectedCc.toLocaleString()} cc
+                    {metrics.resectedCc.toLocaleString()} mL
                   </div>
                 </div>
 
                 <div className="border-b border-rule pb-2">
                   <div className="mono text-[10px] text-muted">Remaining Volume (Healthy)</div>
                   <div className="font-display text-[28px] leading-none text-paper tabular mt-0.5">
-                    {metrics.remainingCc.toLocaleString()} cc
+                    {metrics.remainingCc.toLocaleString()} mL
                   </div>
                 </div>
               </div>
@@ -770,7 +767,7 @@ export function Slide03Prototype() {
             </div>
 
             <div className="border-t border-rule pt-2.5 flex items-center justify-between mono text-[10px] text-faint">
-              <span>Tumor capture</span>
+              <span>Tumour capture</span>
               <span className={metrics.tumorCapturedPct === 100 ? 'text-paper' : 'text-overtime'}>
                 {metrics.tumorCapturedPct}% resected
               </span>
@@ -791,9 +788,9 @@ export function Slide04Product() {
   const [filterInteracted, setFilterInteracted] = useState(false);
 
   const bullets = [
-    'Toggle liver, tumor, vessels, plane & wireframe layers',
-    'Adjust resection plane offset (mm) and angle (°) live',
-    'Compare FLR safety margins across surgical presets',
+    'Explore reconstructed liver & tumour anatomy in 3D',
+    'Manipulate resection plane position (mm) and angle (°)',
+    'Balance tumour removal against remaining healthy FLR',
   ];
 
   const visibleRows = useMemo(() => {
@@ -810,7 +807,7 @@ export function Slide04Product() {
           <span className="h-2 w-2 rounded-full bg-dot" />
         </div>
         <span className="mono text-[11px] text-muted absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
-          HepatoPlan Comparison Queue — MSD-03-042 (1,450 cc)
+          HepatoPlan Comparison Queue — MSD-03-042 (1,450 mL)
         </span>
       </div>
 
@@ -970,7 +967,7 @@ export function Slide04Product() {
 
       <div className="flex items-center justify-between px-4 py-3 mono text-[12px]">
         <span className="text-muted">Plan A vs Plan B delta</span>
-        <span className="tabular text-paper font-medium">+283 cc (+19.5% FLR)</span>
+        <span className="tabular text-paper font-medium">+283 mL (+19.5% FLR)</span>
       </div>
     </div>
   );
@@ -1019,9 +1016,160 @@ export function Slide04Product() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 05 — Core Science (Meshes vs. Voxels + Isometric Lattice SVG)        */
+/* Slide 05 — Technical Implementation (6-Node Python -> Web Worker Pipeline) */
 /* -------------------------------------------------------------------------- */
-export function Slide05Science() {
+export function Slide05Architecture() {
+  const { active, isStatic, runKey } = useSlideAnimation();
+
+  const nodes = [
+    {
+      label: 'MSD Task03 Liver',
+      sub: 'Paired CT + masks',
+      Icon: Database,
+      accent: false,
+    },
+    {
+      label: 'NIfTI Alignment Check',
+      sub: 'Verify mask & scan',
+      Icon: FileCheck2,
+      accent: false,
+    },
+    {
+      label: 'Empty-Space Trimming',
+      sub: 'Tight liver ROI',
+      Icon: Crop,
+      accent: false,
+    },
+    {
+      label: '3D Surface Meshes',
+      sub: 'Liver & tumours',
+      Icon: Box,
+      accent: false,
+    },
+    {
+      label: 'Compact Voxel Grid',
+      sub: 'Labelled 3D units',
+      Icon: Boxes,
+      accent: true,
+    },
+    {
+      label: 'Web Worker Engine',
+      sub: 'Live mL & FLR %',
+      Icon: Cpu,
+      accent: true,
+      highlightCard: true,
+    },
+  ];
+
+  const stack = [
+    { name: 'Python', frontend: false },
+    { name: 'NumPy', frontend: false },
+    { name: 'NiBabel', frontend: false },
+    { name: 'scikit-image', frontend: false },
+    { name: 'React', frontend: true },
+    { name: 'Three.js', frontend: true },
+    { name: 'TypeScript', frontend: true },
+    { name: 'Web Worker', frontend: true },
+  ];
+
+  return (
+    <SlideShell
+      num="05"
+      eyebrow="TECHNICAL IMPLEMENTATION"
+      footnote="Offline Python NIfTI preprocessing generates dual outputs (meshes + compact voxel grid) for our real-time browser engine."
+    >
+      <div className="col-span-12">
+        <Reveal i={0}>
+          <h2 className="headline m-0 max-w-none">
+            Building the Foundation: CT Masks to Live Web Engine.
+          </h2>
+        </Reveal>
+      </div>
+
+      <div className="col-span-12 mt-9 @3xl:mt-12">
+        <div className="grid grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-6 gap-4 items-stretch">
+          {nodes.map((node, idx) => {
+            const Icon = node.Icon;
+            const cardInner = (
+              <div
+                className={`relative h-full min-h-[172px] @3xl:min-h-[196px] rounded-2xl border p-4 @3xl:p-5 flex flex-col items-center justify-center text-center transition-colors ${
+                  node.highlightCard
+                    ? 'border-accent/60 bg-raised shadow-[0_0_32px_-12px_rgb(var(--accent)/0.35)]'
+                    : 'border-rule bg-raised/85 hover:border-dot'
+                }`}
+              >
+                <div
+                  className={`h-11 w-11 rounded-xl border flex items-center justify-center mb-3.5 ${
+                    node.highlightCard
+                      ? 'border-accent/45 bg-accent/15 text-accent'
+                      : node.accent
+                      ? 'border-rule bg-surface text-accent'
+                      : 'border-rule bg-surface text-paper'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.6} />
+                </div>
+
+                <h3 className="m-0 text-[13px] @3xl:text-[14px] font-medium text-paper leading-[1.3]">
+                  {node.label}
+                </h3>
+                <p className="m-0 mt-1.5 mono text-[10px] text-muted">{node.sub}</p>
+
+                {idx < nodes.length - 1 && (
+                  <span
+                    className="hidden @3xl:flex items-center justify-center absolute -right-[15px] top-1/2 -translate-y-1/2 z-10 text-muted"
+                    aria-hidden="true"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  </span>
+                )}
+              </div>
+            );
+
+            if (isStatic) {
+              return <div key={node.label}>{cardInner}</div>;
+            }
+
+            return (
+              <motion.div
+                key={`${runKey}-arch-${idx}`}
+                initial={{ opacity: 0, y: 18 }}
+                animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                transition={{
+                  duration: 0.48,
+                  ease: EASE_OUT,
+                  delay: active ? 0.2 + idx * 0.09 : 0,
+                }}
+              >
+                {cardInner}
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+
+      <Reveal i={5} className="col-span-12 mt-8 @3xl:mt-10 flex flex-wrap items-center justify-center gap-2.5">
+        {stack.map((tech) => (
+          <span
+            key={tech.name}
+            className={`rounded-xl border px-3.5 py-1.5 mono text-[12px] @3xl:text-[13px] ${
+              tech.frontend
+                ? 'border-accent/40 bg-accent/[0.08] text-paper'
+                : 'border-rule bg-surface text-paper/85'
+            }`}
+          >
+            {tech.name}
+          </span>
+        ))}
+      </Reveal>
+    </SlideShell>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Slide 06 — Web Worker & Volumetric Science (Meshes vs. Voxels)             */
+/* -------------------------------------------------------------------------- */
+export function Slide06Science() {
   const { active, isStatic, runKey } = useSlideAnimation();
 
   const voxels = useMemo(() => {
@@ -1081,26 +1229,36 @@ export function Slide05Science() {
 
   return (
     <SlideShell
-      num="05"
-      eyebrow="CORE SCIENCE"
-      footnote="Dual-representation engine: Marching Cubes meshes for WebGL rendering, calibrated NIfTI voxels for measurement."
+      num="06"
+      eyebrow="WEB WORKER & VOLUMETRY"
+      footnote="Zero UI blocking: main thread draws 3D meshes at 60 FPS while the Web Worker counts non-tumour voxel centres in memory."
     >
-      <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center">
+      <div className="col-span-12 @3xl:col-span-6 flex flex-col justify-center">
         <Reveal i={0}>
-          <h2 className="headline m-0">
+          <h2
+            className="headline m-0 max-w-[16ch]"
+            style={{ fontSize: 'clamp(32px, 4.1cqw, 62px)' }}
+          >
             Meshes visualize. <em className="italic text-accent">Voxels</em> measure.
           </h2>
         </Reveal>
 
-        <div className="mt-5 @3xl:mt-6 border-b border-rule">
+        {/* Compact Main Thread <-> Web Worker Split Strip */}
+        <Reveal i={1} className="mt-4 rounded-xl border border-rule bg-raised/90 p-3 flex flex-wrap items-center justify-between gap-2 mono text-[11px]">
+          <span className="text-paper">Main Thread · Three.js 60 FPS</span>
+          <span className="text-accent">⇄ Plane (P, N) / mL ⇄</span>
+          <span className="text-paper">Web Worker · Voxel Grid</span>
+        </Reveal>
+
+        <div className="mt-4 border-b border-rule">
           {MATH_FORMULAS.map((tier, s) => (
             <Reveal
               key={tier.label}
-              i={1 + s}
-              className="border-t border-rule py-3 @3xl:py-3.5 flex items-start gap-3.5"
+              i={2 + s}
+              className="border-t border-rule py-2.5 @3xl:py-3 flex items-start gap-3"
             >
               <span
-                className={`mt-1.5 h-3.5 w-3.5 rounded-full shrink-0 ${
+                className={`mt-1.5 h-3 w-3 rounded-full shrink-0 ${
                   s === 0
                     ? 'border border-paper/35 bg-transparent'
                     : s === 1
@@ -1110,16 +1268,16 @@ export function Slide05Science() {
                 aria-hidden="true"
               />
               <div>
-                <div className="mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                <div className="mono text-[10px] uppercase tracking-[0.12em] text-faint">
                   {tier.label}
                 </div>
                 <div
                   className="mt-0.5 mono text-paper leading-tight"
-                  style={{ fontSize: 'clamp(15px, 1.45cqw, 20px)' }}
+                  style={{ fontSize: 'clamp(14px, 1.35cqw, 18px)' }}
                 >
                   {tier.formula}
                 </div>
-                <p className="mt-1 mb-0 text-[12px] @3xl:text-[13px] leading-[1.4] text-muted max-w-[38ch]">
+                <p className="mt-1 mb-0 text-[12px] leading-[1.4] text-muted max-w-[44ch]">
                   {tier.description}
                 </p>
               </div>
@@ -1128,8 +1286,8 @@ export function Slide05Science() {
         </div>
       </div>
 
-      <div className="col-span-12 @3xl:col-span-7 flex items-center justify-center mt-6 @3xl:mt-0">
-        <div className="relative aspect-square w-[280px] @3xl:w-[min(100%,56vh)]">
+      <div className="col-span-12 @3xl:col-span-6 flex items-center justify-center mt-6 @3xl:mt-0">
+        <div className="relative aspect-square w-[280px] @3xl:w-[min(100%,54vh)]">
           <svg
             viewBox="0 0 600 600"
             className="h-full w-full overflow-visible"
@@ -1232,10 +1390,10 @@ export function Slide05Science() {
             )}
 
             <text x={112} y={502} textAnchor="middle" className="mono fill-overtime text-[13px]">
-              d &lt; 0 · RESECTED
+              d &lt; 0 · REMOVED (mL)
             </text>
             <text x={480} y={502} textAnchor="middle" className="mono fill-accent text-[13px]">
-              d ≥ 0 · REMAINING (FLR)
+              d ≥ 0 · REMAINING (mL)
             </text>
             <text x={300} y={58} textAnchor="middle" className="mono fill-paper text-[13px]">
               PLANE: (V − P) · N = 0
@@ -1248,132 +1406,14 @@ export function Slide05Science() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 06 — Technical Architecture (6-Node Pipeline + Tech Badges)          */
-/* -------------------------------------------------------------------------- */
-export function Slide06Architecture() {
-  const { active, isStatic, runKey } = useSlideAnimation();
-
-  const nodes = [
-    { label: 'Medical CT Dataset', Icon: Database, accent: false },
-    { label: 'Medical Image Preprocessing', Icon: FileText, accent: false },
-    { label: 'Liver Segmentation', Icon: LayoutGrid, accent: false },
-    { label: '3D Mesh Reconstruction', Icon: Box, accent: false },
-    { label: 'Interactive 3D Visualization', Icon: Eye, accent: true },
-    { label: 'Voxel-based Volumetric Analysis', Icon: Boxes, accent: true, highlightCard: true },
-  ];
-
-  const stack = [
-    { name: 'Python', frontend: false },
-    { name: 'NumPy', frontend: false },
-    { name: 'NiBabel', frontend: false },
-    { name: 'scikit-image', frontend: false },
-    { name: 'React', frontend: true },
-    { name: 'Three.js', frontend: true },
-    { name: 'TypeScript', frontend: true },
-  ];
-
-  return (
-    <SlideShell
-      num="06"
-      eyebrow="TECHNICAL ARCHITECTURE"
-      footnote="End-to-end pipeline: offline Python NIfTI processing paired with real-time WebGL visualization & TypeScript voxel volumetry."
-    >
-      <div className="col-span-12">
-        <Reveal i={0}>
-          <h2 className="headline m-0 max-w-none">
-            Engineering the Future of Surgical Planning.
-          </h2>
-        </Reveal>
-      </div>
-
-      <div className="col-span-12 mt-10 @3xl:mt-14">
-        <div className="grid grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-6 gap-4 items-stretch">
-          {nodes.map((node, idx) => {
-            const Icon = node.Icon;
-            const cardInner = (
-              <div
-                className={`relative h-full min-h-[168px] @3xl:min-h-[192px] rounded-2xl border p-5 flex flex-col items-center justify-center text-center transition-colors ${
-                  node.highlightCard
-                    ? 'border-accent/60 bg-raised shadow-[0_0_32px_-12px_rgb(var(--accent)/0.35)]'
-                    : 'border-rule bg-raised/85 hover:border-dot'
-                }`}
-              >
-                <div
-                  className={`h-11 w-11 rounded-xl border flex items-center justify-center mb-4 ${
-                    node.highlightCard
-                      ? 'border-accent/45 bg-accent/15 text-accent'
-                      : node.accent
-                      ? 'border-rule bg-surface text-accent'
-                      : 'border-rule bg-surface text-paper'
-                  }`}
-                >
-                  <Icon className="h-5 w-5" strokeWidth={1.6} />
-                </div>
-
-                <h3 className="m-0 text-[13px] @3xl:text-[14px] font-medium text-paper leading-[1.35]">
-                  {node.label}
-                </h3>
-
-                {idx < nodes.length - 1 && (
-                  <span
-                    className="hidden @3xl:flex items-center justify-center absolute -right-[15px] top-1/2 -translate-y-1/2 z-10 text-muted"
-                    aria-hidden="true"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                  </span>
-                )}
-              </div>
-            );
-
-            if (isStatic) {
-              return <div key={node.label}>{cardInner}</div>;
-            }
-
-            return (
-              <motion.div
-                key={`${runKey}-arch-${idx}`}
-                initial={{ opacity: 0, y: 18 }}
-                animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-                transition={{
-                  duration: 0.48,
-                  ease: EASE_OUT,
-                  delay: active ? 0.2 + idx * 0.09 : 0,
-                }}
-              >
-                {cardInner}
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-
-      <Reveal i={5} className="col-span-12 mt-9 @3xl:mt-11 flex flex-wrap items-center justify-center gap-3">
-        {stack.map((tech) => (
-          <span
-            key={tech.name}
-            className={`rounded-xl border px-4 py-2 mono text-[12px] @3xl:text-[13px] ${
-              tech.frontend
-                ? 'border-accent/40 bg-accent/[0.08] text-paper'
-                : 'border-rule bg-surface text-paper/85'
-            }`}
-          >
-            {tech.name}
-          </span>
-        ))}
-      </Reveal>
-    </SlideShell>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Slide 07 — Positioning / Competition                                       */
+/* Slide 07 — Why This Matters: Beyond a 3D Model (Positioning Quadrant)      */
 /* -------------------------------------------------------------------------- */
 export function Slide07Competition() {
   const { active, isStatic, runKey } = useSlideAnimation();
   const differentiators = [
-    'Interactive 3D resection right in the browser',
-    'Calibrated CT voxel volumetry, not mesh approximations',
-    'Side-by-side plan comparison built for surgical exploration',
+    'Interactive plane exploration, not a passive 3D viewer',
+    'Calibrated CT voxel volumetry directly in the browser',
+    'Research prototype today—built as a foundation to grow on',
   ];
 
   const crosshairs = [
@@ -1384,20 +1424,24 @@ export function Slide07Competition() {
   ];
 
   return (
-    <SlideShell num="07" eyebrow="POSITIONING">
+    <SlideShell
+      num="07"
+      eyebrow="WHY THIS MATTERS"
+      footnote="Planning & visualization prototype—not a clinically validated diagnostic system."
+    >
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center">
         <Reveal i={0}>
           <h2 className="headline m-0">
-            Existing tools force a trade-off between access and accuracy.
+            Beyond a 3D model: <em className="italic text-accent">interactive</em> surgical planning.
           </h2>
         </Reveal>
 
-        <div className="mt-8 border-b border-rule">
+        <div className="mt-7 border-b border-rule">
           {differentiators.map((item, idx) => (
             <Reveal
               key={item}
               i={1 + idx}
-              className="border-t border-rule py-4 flex items-center gap-3.5 text-[15px] @3xl:text-[16px] text-paper"
+              className="border-t border-rule py-3.5 flex items-center gap-3.5 text-[14px] @3xl:text-[15px] text-paper"
             >
               <Check className="h-4 w-4 text-accent shrink-0" strokeWidth={2} />
               <span>{item}</span>
@@ -1407,7 +1451,7 @@ export function Slide07Competition() {
       </div>
 
       <div className="col-span-12 @3xl:col-span-7 flex items-center justify-center mt-8 @3xl:mt-0">
-        <div className="relative aspect-square w-full max-w-[380px] @3xl:max-w-none @3xl:w-[min(100%,60vh)]">
+        <div className="relative aspect-square w-full max-w-[380px] @3xl:max-w-none @3xl:w-[min(100%,58vh)]">
           <div className="pointer-events-none absolute left-1 top-6 mono text-[11px] text-muted tracking-[0.04em] [writing-mode:vertical-rl] rotate-180">
             2D Slice Review → Interactive 3D Resection
           </div>
@@ -1665,7 +1709,7 @@ export function Slide08Validation() {
 
         <Reveal i={4} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
           <div>
-            <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Tumor Exclusion</h3>
+            <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Tumour Exclusion</h3>
             <svg viewBox="0 0 280 86" className="w-full h-[76px] mb-2.5">
               <circle cx="72" cy="43" r="28" fill="rgb(var(--paper) / 0.06)" stroke="rgb(var(--paper) / 0.55)" strokeWidth="1.3" />
               <circle cx="83" cy="39" r="10.5" fill="rgb(var(--overtime) / 0.45)" stroke="rgb(var(--overtime))" strokeDasharray="3 2" />
@@ -1675,7 +1719,7 @@ export function Slide08Validation() {
             </svg>
           </div>
           <p className="m-0 text-[12px] leading-[1.45] text-muted">
-            Boolean mask subtraction excludes non-functional tumor mass from total functional volume and FLR denominators.
+            Boolean mask subtraction excludes non-functional tumour mass from total functional volume and FLR denominators.
           </p>
         </Reveal>
 
@@ -1709,25 +1753,185 @@ export function Slide08Validation() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 09 — YouTube Demo Walkthrough (Dedicated Video Slide)                */
+/* Slide 09 — Future Direction (Automated Segmentation + Vascular-Aware)      */
 /* -------------------------------------------------------------------------- */
-export function Slide09DemoVideo() {
-  const { active, isStatic } = useSlideAnimation();
-  const embedUrl = useMemo(() => toYouTubeEmbedUrl(DECK_CONFIG.youtubeUrl), []);
+export function Slide09FutureDirection() {
+  const autoSegPoints = [
+    'Move beyond prepared datasets: upload custom patient CT scans directly',
+    'Teacher–student training loop to generalize past small labelled datasets (building on FDA 510(k)-cleared AI precedents)',
+    'Human-reviewed validation and multi-scanner robustness before clinical reliance',
+  ];
 
-  const chapters = [
-    { num: '01', title: '3D Anatomy Inspection', detail: 'Explore liver parenchyma, lesion & vessels' },
-    { num: '02', title: 'Interactive Plane Slicing', detail: 'Adjust resection offset & angle in real time' },
-    { num: '03', title: 'Live Voxel FLR Metrics', detail: 'Compare safe vs. high-risk resection plans' },
+  const vascularPoints = [
+    'Reconstruct portal and hepatic vascular trees alongside liver & tumour meshes',
+    'Reveal spatial proximity between major blood vessels and proposed cut planes',
+    'Deliberately scoped out of MVP to perfect core 3D workflow and voxel math first',
   ];
 
   return (
     <SlideShell
       num="09"
-      eyebrow="DEMO WALKTHROUGH"
+      eyebrow="FUTURE DIRECTION"
+      footnote="Deliberate scoping: core 3D interaction & voxel volumetry first, followed by AI segmentation & vascular reconstruction."
+    >
+      <div className="col-span-12">
+        <Reveal i={0}>
+          <h2
+            className="headline m-0 max-w-none"
+            style={{ fontSize: 'clamp(34px, 4.3cqw, 66px)' }}
+          >
+            Where HepatoPlan goes <em className="italic text-accent">next</em>.
+          </h2>
+        </Reveal>
+      </div>
+
+      {/* Two Major Future Direction Cards */}
+      <div className="col-span-12 mt-6 @3xl:mt-7 grid grid-cols-1 @3xl:grid-cols-2 gap-5">
+        {/* Direction 01: Automated Anatomical Segmentation */}
+        <Reveal i={1} className="rounded-2xl border border-rule bg-raised/90 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                <Sparkles className="h-3.5 w-3.5" />
+                DIRECTION 01 · AI PIPELINE
+              </span>
+              <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 mono text-[10px] text-paper">
+                FDA 510(k) Precedent
+              </span>
+            </div>
+
+            <h3 className="mt-3 mb-3 font-display text-[26px] @3xl:text-[30px] font-normal leading-tight text-paper">
+              Automated Anatomical Segmentation
+            </h3>
+
+            {/* Teacher-Student Pipeline Visual Diagram */}
+            <svg
+              viewBox="0 0 480 96"
+              className="w-full h-[86px] mb-3.5"
+              role="img"
+              aria-label="Raw CT upload to Teacher-Student AI segmentation and human-reviewed mask validation"
+            >
+              {/* Node 1: Raw CT */}
+              <rect x="6" y="18" width="96" height="58" rx="10" fill="rgb(var(--ink))" stroke="rgb(var(--rule))" strokeWidth="1.2" />
+              <text x="54" y="44" textAnchor="middle" className="mono fill-paper text-[10px]">RAW CT SCAN</text>
+              <text x="54" y="60" textAnchor="middle" className="mono fill-muted text-[9px]">Custom Upload</text>
+
+              <path d="M108 47 L132 47 M126 42 L132 47 L126 52" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
+
+              {/* Node 2: Teacher -> Student */}
+              <rect x="138" y="8" width="160" height="78" rx="12" fill="rgb(var(--accent) / 0.1)" stroke="rgb(var(--accent) / 0.7)" strokeWidth="1.3" />
+              <text x="218" y="32" textAnchor="middle" className="mono fill-accent text-[10px]">TEACHER MODEL</text>
+              <line x1="158" y1="45" x2="278" y2="45" stroke="rgb(var(--accent) / 0.35)" strokeDasharray="3 3" />
+              <text x="218" y="64" textAnchor="middle" className="mono fill-paper text-[10px]">STUDENT MODEL</text>
+              <text x="218" y="78" textAnchor="middle" className="mono fill-muted text-[8.5px]">Pseudo-labels + Review</text>
+
+              <path d="M304 47 L328 47 M322 42 L328 47 L322 52" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
+
+              {/* Node 3: Validated Masks */}
+              <rect x="334" y="18" width="140" height="58" rx="10" fill="rgb(var(--ink))" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.2" />
+              <text x="404" y="44" textAnchor="middle" className="mono fill-paper text-[10px]">VALIDATED MASKS</text>
+              <text x="404" y="60" textAnchor="middle" className="mono fill-accent text-[9px]">Liver + Tumour 3D</text>
+            </svg>
+
+            <ul className="m-0 list-none p-0 space-y-2.5">
+              {autoSegPoints.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5 text-[12.5px] @3xl:text-[13px] leading-[1.45] text-muted">
+                  <span className="mt-[8px] h-px w-3.5 bg-accent shrink-0" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+
+        {/* Direction 02: Vascular-Aware Surgical Planning */}
+        <Reveal i={2} className="rounded-2xl border border-rule bg-raised/90 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 mono text-[10px] uppercase tracking-[0.14em] text-overtime">
+                <GitBranch className="h-3.5 w-3.5" />
+                DIRECTION 02 · ANATOMICAL SAFETY
+              </span>
+              <span className="rounded-full border border-rule bg-surface px-2.5 py-0.5 mono text-[10px] text-muted">
+                Portal &amp; Hepatic Trees
+              </span>
+            </div>
+
+            <h3 className="mt-3 mb-3 font-display text-[26px] @3xl:text-[30px] font-normal leading-tight text-paper">
+              Vascular-Aware Surgical Planning
+            </h3>
+
+            {/* Vascular Proximity Visual Diagram */}
+            <svg
+              viewBox="0 0 480 96"
+              className="w-full h-[86px] mb-3.5"
+              role="img"
+              aria-label="Liver silhouette with reconstructed portal and hepatic vascular branches showing proximity to a resection plane"
+            >
+              {/* Liver Outline */}
+              <path
+                d="M78 66 C74 30, 114 10, 206 14 C274 17, 356 32, 356 48 C356 64, 294 70, 248 80 C200 90, 134 92, 92 84 C80 81, 79 74, 78 66 Z"
+                fill="rgb(var(--ink))"
+                stroke="rgb(var(--paper) / 0.35)"
+                strokeWidth="1.2"
+              />
+              {/* Portal Vein Tree (Accent Blue) */}
+              <g fill="none" stroke="rgb(var(--accent))" strokeLinecap="round">
+                <path d="M214 90 C212 68, 204 56, 170 46" strokeWidth="3" />
+                <path d="M170 46 C144 38, 120 44, 102 58" strokeWidth="2" />
+                <path d="M212 64 C244 50, 286 44, 326 44" strokeWidth="2.4" />
+              </g>
+              {/* Hepatic Veins (Silver-White) */}
+              <g fill="none" stroke="rgb(var(--paper) / 0.8)" strokeLinecap="round">
+                <path d="M220 14 C190 28, 162 42, 136 62" strokeWidth="2.2" />
+                <path d="M220 14 C252 28, 288 38, 320 48" strokeWidth="2" />
+              </g>
+              {/* Tumour */}
+              <circle cx="142" cy="46" r="10" fill="rgb(var(--overtime) / 0.55)" stroke="rgb(var(--overtime))" strokeWidth="1.2" />
+              {/* Resection Plane + Vessel Proximity Ring */}
+              <line x1="208" y1="6" x2="184" y2="92" stroke="rgb(var(--overtime))" strokeWidth="1.8" strokeDasharray="4 3" />
+              <circle cx="195" cy="54" r="9" fill="none" stroke="rgb(var(--overtime))" strokeWidth="1.4" />
+
+              {/* Labels */}
+              <text x="386" y="34" className="mono fill-paper text-[9.5px]">Hepatic Veins</text>
+              <text x="386" y="52" className="mono fill-accent text-[9.5px]">Portal Veins</text>
+              <text x="386" y="70" className="mono fill-overtime text-[9.5px]">Vessel Proximity</text>
+            </svg>
+
+            <ul className="m-0 list-none p-0 space-y-2.5">
+              {vascularPoints.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5 text-[12.5px] @3xl:text-[13px] leading-[1.45] text-muted">
+                  <span className="mt-[8px] h-px w-3.5 bg-overtime shrink-0" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </SlideShell>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Slide 10 — YouTube Demo Walkthrough (Dedicated Video Slide)                */
+/* -------------------------------------------------------------------------- */
+export function Slide10DemoVideo() {
+  const { active, isStatic } = useSlideAnimation();
+  const embedUrl = useMemo(() => toYouTubeEmbedUrl(DECK_CONFIG.youtubeUrl), []);
+
+  const chapters = [
+    { num: '01', title: '3D Anatomy Inspection', detail: 'Explore liver parenchyma, tumour & margins' },
+    { num: '02', title: 'Interactive Plane Slicing', detail: 'Adjust resection offset & angle in real time' },
+    { num: '03', title: 'Web Worker Voxel FLR', detail: 'Compare removed & remaining mL live at 60 FPS' },
+  ];
+
+  return (
+    <SlideShell
+      num="10"
+      eyebrow="LIVE WALKTHROUGH"
       footnote="Full HD walkthrough video · Watch on YouTube: https://youtu.be/wfvCGta6vrs"
     >
-      {/* Left Narrative + Video Chapters */}
       <div className="col-span-12 @3xl:col-span-4 flex flex-col justify-center">
         <Reveal i={0}>
           <h2 className="headline m-0">
@@ -1737,8 +1941,8 @@ export function Slide09DemoVideo() {
 
         <Reveal i={1} className="mt-4">
           <p className="body-copy m-0 text-[14px] @3xl:text-[15px]">
-            A guided walkthrough from segmented CT volume to real-time 3D plane
-            resection and voxel-accurate FLR assessment.
+            Rather than just telling you about it—let us walk through our live
+            prototype from CT anatomy to real-time volumetric resection.
           </p>
         </Reveal>
 
@@ -1761,7 +1965,6 @@ export function Slide09DemoVideo() {
         </div>
       </div>
 
-      {/* Right Large 16:9 Cinema YouTube Container */}
       <Reveal i={2} className="col-span-12 @3xl:col-span-8 self-center mt-8 @3xl:mt-0">
         <div className="rounded-2xl border border-rule bg-raised/90 overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.65)]">
           <div className="flex items-center justify-between px-4 py-3 border-b border-rule bg-surface">
@@ -1799,7 +2002,7 @@ export function Slide09DemoVideo() {
                   HepatoPlan — 3D Resection Demo
                 </div>
                 <p className="mt-2 mb-0 mono text-[12px] text-muted">
-                  YouTube video embed ready · awaiting video link
+                  youtube.com/watch?v=wfvCGta6vrs
                 </p>
               </div>
             )}
@@ -1811,9 +2014,9 @@ export function Slide09DemoVideo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 10 — Try Now Online (Functional Live App CTA Slide)                  */
+/* Slide 11 — Try Now Online (Functional Live App CTA + Website Screenshot)   */
 /* -------------------------------------------------------------------------- */
-export function Slide10TryOnline() {
+export function Slide11TryOnline() {
   const [copiedUrl, setCopiedUrl] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -1846,12 +2049,11 @@ export function Slide10TryOnline() {
 
   return (
     <SlideShell
-      num="10"
+      num="11"
       eyebrow="LIVE WEB APPLICATION"
       background={<WindowDeco opacity={0.06} />}
       footnote="Deployed live on Vercel · Research prototype built by Kampung Team (University of Malaya)."
     >
-      {/* Left CTA Column */}
       <div className="col-span-12 @3xl:col-span-5 flex flex-col justify-center">
         <Reveal i={0}>
           <h2 className="headline m-0 max-w-[13ch]">
@@ -1867,7 +2069,6 @@ export function Slide10TryOnline() {
           </p>
         </Reveal>
 
-        {/* Primary Functional Launch Button (keeps #plan link) + Copy Link */}
         <Reveal i={2} className="mt-7 flex flex-wrap items-center gap-3">
           <a
             href={DECK_CONFIG.liveAppUrl}
@@ -1898,7 +2099,6 @@ export function Slide10TryOnline() {
           </button>
         </Reveal>
 
-        {/* Direct Homepage Link (https://hepato-plan.vercel.app/) */}
         <Reveal i={3} className="mt-5">
           <a
             href={DECK_CONFIG.liveHomeUrl}
@@ -1912,7 +2112,6 @@ export function Slide10TryOnline() {
         </Reveal>
       </div>
 
-      {/* Right Website Screenshot Preview inside Browser Frame */}
       <Reveal i={3} className="col-span-12 @3xl:col-span-7 self-center mt-8 @3xl:mt-0">
         <div className="rounded-2xl border border-rule bg-raised/90 overflow-hidden shadow-[0_36px_80px_-20px_rgba(0,0,0,0.7)]">
           <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule bg-surface">
@@ -1960,9 +2159,9 @@ export function Slide10TryOnline() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 11 — Thank You (Dedicated Closing Slide)                             */
+/* Slide 12 — Thank You (Dedicated Closing Slide)                             */
 /* -------------------------------------------------------------------------- */
-export function Slide11ThankYou() {
+export function Slide12ThankYou() {
   const { active, isStatic, runKey } = useSlideAnimation();
   const [copied, setCopied] = useState(false);
 
@@ -2006,7 +2205,7 @@ export function Slide11ThankYou() {
 
   return (
     <SlideShell
-      num="11"
+      num="12"
       eyebrow="THANK YOU"
       background={<WindowDeco opacity={0.05} />}
       bottomSlot={
@@ -2112,11 +2311,12 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide02Problem,
   Slide03Prototype,
   Slide04Product,
-  Slide05Science,
-  Slide06Architecture,
+  Slide05Architecture,
+  Slide06Science,
   Slide07Competition,
   Slide08Validation,
-  Slide09DemoVideo,
-  Slide10TryOnline,
-  Slide11ThankYou,
+  Slide09FutureDirection,
+  Slide10DemoVideo,
+  Slide11TryOnline,
+  Slide12ThankYou,
 ];

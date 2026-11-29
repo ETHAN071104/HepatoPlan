@@ -34,17 +34,13 @@ export const DECK_CONFIG = {
   company: 'HepatoPlan',
   title: 'HepatoPlan — Pitch Deck',
   presenterTitle: 'HepatoPlan — Presenter',
-  targetTotalSeconds: 450,
+  targetTotalSeconds: 360, // 06:00 exact pitch target
   eyebrowTitle: 'NEXTHORIZON HACKATHON 2026 · UNIVERSITY OF MALAYA · RESEARCH PROTOTYPE',
   tagline: 'See Beyond 2D. Plan with 3D.',
   audienceLine:
     'Interactive 3D liver resection planning & voxel-accurate volumetric analysis',
   liveAppUrl: 'https://hepato-plan.vercel.app/#plan',
   liveHomeUrl: 'https://hepato-plan.vercel.app/',
-  /**
-   * Paste the YouTube video ID (e.g. 'dQw4w9WgXcQ') or full YouTube URL here when ready.
-   * When empty, Slide 09 displays a clean cinema-grade video placeholder frame.
-   */
   youtubeUrl: 'https://youtu.be/wfvCGta6vrs',
   metaItems: [
     { label: 'TEAM', value: 'KAMPUNG TEAM (5)' },
@@ -68,11 +64,10 @@ export const SLIDES: SlideMeta[] = [
     num: '01',
     eyebrow: 'TITLE',
     label: 'Title',
-    targetSeconds: 30,
+    targetSeconds: 20,
     notes: [
-      'Open strong: HepatoPlan turns 2D liver CT scans into interactive 3D resection planning with live voxel-accurate volumetry.',
-      'Point directly to the rotating 3D liver model on the right: the inserted plane splits the liver in real time, highlighting the resected portion in crimson red and the healthy Future Liver Remnant in silver-ice.',
-      'Introduce Kampung Team from University of Malaya presenting at NextHorizon Hackathon 2026.',
+      '[0:00–0:20] Good morning, judges. Before a surgeon performs a liver resection, three questions decide the outcome: where is the tumour, how does it sit against surrounding anatomy, and how much healthy liver will survive?',
+      'That is what we are building with HepatoPlan—turning 2D liver CT scans into interactive 3D surgical planning.',
     ],
   },
   {
@@ -80,23 +75,23 @@ export const SLIDES: SlideMeta[] = [
     num: '02',
     eyebrow: 'THE CHALLENGE',
     label: 'The challenge',
-    targetSeconds: 45,
+    targetSeconds: 30,
     notes: [
-      'Walk through the two visual cards: on the left, surgeons normally inspect 240+ flat 2D axial CT slices and must reconstruct 3D vessel and lesion geometry mentally.',
-      'On the right, show why millimeter plane shifts matter: Plan A (Standard Cut) preserves 44.2% FLR (safe), whereas Plan B (Extended Cut) drops FLR to an unsafe 21.5%.',
-      'Anchor on the 30% clinical healthy FLR benchmark to mitigate post-hepatectomy liver failure (PHLF).',
+      '[0:20–0:50] Here is the core problem: the liver is a complex 3D organ, yet surgeons primarily review flat 2D CT slices—240+ per scan—and mentally reconstruct anatomy and cut trajectories.',
+      'A millimeter shift in the resection plane changes everything: Plan A leaves a safe 44.2% remnant, while Plan B drops below the 30% safety floor to 21.5%.',
+      'So we asked: what if surgeons could explore the anatomy, test resection approaches, and see volumetric impact in one interactive 3D environment?',
     ],
   },
   {
     id: 3,
     num: '03',
-    eyebrow: 'INTERACTIVE PROTOTYPE',
+    eyebrow: 'INTRODUCING HEPATOPLAN',
     label: '3D Prototype',
-    targetSeconds: 60,
+    targetSeconds: 35,
     notes: [
-      'Demonstrate the live 3D workspace right inside the deck: orbit the anatomical liver, toggle layers (Liver, Tumor, Vessels, Plane, Wireframe), and slide Plane Offset & Angle.',
-      'Point out how the resected volume dynamically highlights in red along the exact cutting plane while our TypeScript voxel engine recomputes Resected cc, Remaining cc, and FLR % in real time.',
-      'Click the three surgical presets (Right Hepatectomy, Extended Right, Segmental Wedge) to show safe vs. high-risk FLR thresholds immediately.',
+      '[0:50–1:25] HepatoPlan is a browser-based 3D liver resection planning and visualization platform.',
+      'Instead of scrolling through isolated CT slices, users inspect a reconstructed 3D liver alongside its tumour, then slide and tilt a virtual resection plane to explore alternative surgical approaches.',
+      'As the plane moves, HepatoPlan immediately updates estimated removed tissue (in red) and remaining healthy liver volume.',
     ],
   },
   {
@@ -104,93 +99,100 @@ export const SLIDES: SlideMeta[] = [
     num: '04',
     eyebrow: 'PLAN COMPARISON',
     label: 'Plan comparison',
-    targetSeconds: 45,
+    targetSeconds: 20,
     notes: [
-      'Highlight the side-by-side plan comparison view on our 1,450 cc reference liver case.',
-      'Compare Plan A (Right Hepatectomy, 41.0% FLR, safe) against Plan B (Extended Right, 21.5% FLR, high PHLF risk)—a +283 cc (+19.5% FLR) difference.',
-      'Click the filter pills live during Q&A to filter by Safe, Borderline, or High Risk plans.',
+      '[1:25–1:45] This matters because surgeons do not just optimize tumour removal—they must protect enough healthy Future Liver Remnant (FLR) afterwards.',
+      'HepatoPlan brings 3D anatomical visualization, interactive resection planning, and quantitative comparison into a single browser workspace.',
     ],
   },
   {
     id: 5,
     num: '05',
-    eyebrow: 'CORE SCIENCE',
-    label: 'Core science',
-    targetSeconds: 50,
+    eyebrow: 'TECHNICAL IMPLEMENTATION',
+    label: 'Data pipeline',
+    targetSeconds: 45,
     notes: [
-      'State our defining architectural principle: "Meshes visualize. Voxels measure."',
-      'Explain why: 3D surface meshes give smooth 60 FPS WebGL exploration, but computing volume on a smoothed mesh loses physical CT voxel spacing.',
-      'Walk through the three equations powering the Volumetry Engine: half-space plane classification d = (V − P) · N, physical voxel volume |det(A₃ₓ₃)|, and functional FLR excluding tumor mass.',
+      '[1:45–2:30] Under the hood, our prototype starts with the Medical Segmentation Decathlon Task03 Liver dataset—CT scans paired with liver and tumour segmentation masks.',
+      'Our Python pipeline reads the original NIfTI files, verifies scan-to-mask alignment, and trims excess empty space around the liver.',
+      'From that mask, we generate two dedicated outputs: (1) 3D surface meshes of the liver and tumours for smooth rendering, and (2) a compact labelled voxel grid for exact volumetric measurement.',
     ],
   },
   {
     id: 6,
     num: '06',
-    eyebrow: 'TECHNICAL ARCHITECTURE',
-    label: 'Architecture',
+    eyebrow: 'WEB WORKER & VOLUMETRY',
+    label: 'Web Worker math',
     targetSeconds: 45,
     notes: [
-      'Walk left to right across the 6-stage engineering pipeline: Medical CT Dataset -> Medical Image Preprocessing -> Liver Segmentation -> 3D Mesh Reconstruction -> Interactive 3D Visualization -> Voxel-based Volumetric Analysis.',
-      'Highlight the clean technology split along the bottom badges: Python, NumPy, NiBabel, and scikit-image power offline medical image processing, while React, Three.js, and TypeScript drive real-time browser visualization and voxel math.',
+      '[2:30–3:15] In the browser, the main thread renders the 3D meshes while passing the compact voxel grid into a Web Worker running our TypeScript volumetry engine.',
+      'Because the worker keeps the grid in memory, dragging or tilting the resection plane only sends the updated plane equation (P, N)—zero heavy payload transfer.',
+      'The worker counts non-tumour liver voxel centres on each side of the plane, multiplies by physical voxel volume |det(A₃ₓ₃)|, and returns removed and remaining millilitres—keeping the main thread free at 60 FPS.',
     ],
   },
   {
     id: 7,
     num: '07',
-    eyebrow: 'POSITIONING',
-    label: 'Positioning',
-    targetSeconds: 40,
+    eyebrow: 'WHY THIS MATTERS',
+    label: 'Beyond a 3D model',
+    targetSeconds: 30,
     notes: [
-      'Position HepatoPlan along two axes: 2D Slice Review to Interactive 3D Resection vertically, and Proprietary Workstation to Browser-Native horizontally.',
-      'Hospital radiology workstations offer 3D tools but remain locked to expensive clinical hardware; generic 3D mesh viewers lack calibrated CT voxel volumetry.',
-      'HepatoPlan occupies the top-right quadrant: interactive 3D resection with exact voxel-space measurement in an accessible web workspace.',
+      '[3:15–3:45] HepatoPlan is not just about turning medical scans into a static 3D model—it is about what surgeons can do with it.',
+      'Adjusting plane position and angle while watching real-time volumetric consequences makes surgical planning interactive and accessible directly in the browser.',
+      'To be clear: today this is a planning and visualization prototype, not a clinically validated system—but it is a rigorous engineering foundation.',
     ],
   },
   {
     id: 8,
     num: '08',
     eyebrow: 'VALIDATION STRATEGY',
-    label: 'Validation strategy',
-    targetSeconds: 45,
+    label: 'Validation',
+    targetSeconds: 25,
     notes: [
-      'Walk through all five validation pillars built with accuracy in mind: Volume Consistency (V_res + V_rem = 100%), Synthetic Shape Testing against analytical primitives, and Anisotropic Voxel Spacing (Δz > Δx, Δy).',
-      'Highlight the bottom two clinical safeguards: Tumor Exclusion (removing non-functional tumor mass from FLR denominators) and Mesh–Voxel Alignment (locking Three.js world space to NIfTI affine coordinates).',
+      '[3:45–4:10] To make that foundation trustworthy, we verify our voxel engine across five accuracy checks: strict volume conservation (V_res + V_rem = 100%), synthetic geometric shapes, anisotropic CT slice spacing, tumour exclusion from functional FLR, and 1:1 mesh–voxel affine alignment.',
     ],
   },
   {
     id: 9,
     num: '09',
-    eyebrow: 'DEMO WALKTHROUGH',
-    label: 'YouTube demo',
-    targetSeconds: 45,
+    eyebrow: 'FUTURE DIRECTION',
+    label: 'Future direction',
+    targetSeconds: 75,
     notes: [
-      'Play the recorded walkthrough video showing the end-to-end HepatoPlan experience from 3D anatomy inspection to real-time plane slicing and FLR comparison.',
-      'Highlight the three chapters: 3D mesh & vasculature inspection, interactive resection plane movement, and live voxel FLR safety assessment.',
-      'Transition naturally into the next slide so judges can try the live web application themselves.',
+      '[4:10–5:25] Looking ahead, we see two major directions for HepatoPlan.',
+      'First: Automated Anatomical Segmentation. Today we use prepared masks; next, users upload raw CT scans for automatic liver and tumour segmentation. FDA 510(k)-cleared models show this is moving beyond research, and a teacher–student training loop can help us expand past small labelled datasets—with strict human-reviewed validation across diverse scanners.',
+      'Second: Vascular-Aware Surgical Planning. Blood vessels are critical in liver surgery. Reconstructing portal and hepatic vasculature alongside liver and tumour meshes will expose vessel proximity to every candidate resection plane.',
+      'We deliberately scoped both out of this hackathon MVP to nail the core 3D interaction and voxel math first.',
     ],
   },
   {
     id: 10,
     num: '10',
-    eyebrow: 'LIVE WEB APPLICATION',
-    label: 'Try now online',
-    targetSeconds: 35,
+    eyebrow: 'LIVE WALKTHROUGH',
+    label: 'YouTube demo',
+    targetSeconds: 15,
     notes: [
-      'Invite judges and audience members to launch HepatoPlan live in their own browser at https://hepato-plan.vercel.app/#plan.',
-      'Click the "Try Now Online" button directly from this slide to jump into the deployed interactive resection planner.',
-      'Emphasize zero downloads, zero clinical workstation setup—works immediately on any modern browser.',
+      '[5:25–5:40] Ultimately, we want to build more than a 3D liver viewer—an interactive environment where surgical approaches and their implications are immediately clear.',
+      'Rather than just telling you about it, let us show you what we have built.',
     ],
   },
   {
     id: 11,
     num: '11',
+    eyebrow: 'LIVE WEB APPLICATION',
+    label: 'Try now online',
+    targetSeconds: 10,
+    notes: [
+      '[5:40–5:50] Our prototype is deployed live at hepato-plan.vercel.app—click Try Now Online to test the 3D resection planner directly in your browser.',
+    ],
+  },
+  {
+    id: 12,
+    num: '12',
     eyebrow: 'THANK YOU',
     label: 'Thank you',
-    targetSeconds: 20,
+    targetSeconds: 10,
     notes: [
-      'Close cleanly with the core tagline: "See beyond 2D. Plan with 3D."',
-      'Invite Q&A and remind judges they can copy the team contact email directly from this slide.',
-      'Reiterate that HepatoPlan is a research-oriented academic prototype built by Kampung Team at University of Malaya.',
+      '[5:50–6:00] Thank you, judges—we are Kampung Team from University of Malaya, and we would love to take your questions.',
     ],
   },
 ];
@@ -257,22 +259,22 @@ export const RESECTION_PLANS: ResectionPlanRow[] = [
 
 export const MATH_FORMULAS: MathFormulaTier[] = [
   {
-    label: '01 · PLANE CLASSIFICATION',
+    label: '01 · PLANE CLASSIFICATION (WEB WORKER)',
     formula: 'd = (V − P) · N',
     description:
-      'Classifies each voxel coordinate V against plane reference point P and unit normal N to split resected vs. retained tissue.',
+      'Worker classifies non-tumour voxel centres V against plane point P and normal N while main thread stays at 60 FPS.',
   },
   {
     label: '02 · PHYSICAL VOXEL VOLUME',
     formula: 'V_voxel = |det(A₃ₓ₃)|',
     description:
-      'Computes exact physical mm³ volume from the 3×3 NIfTI affine matrix, handling anisotropic CT slice thickness accurately.',
+      'Multiplies voxel counts by calibrated physical mm³ volume from the NIfTI affine matrix to output removed & remaining mL.',
   },
   {
     label: '03 · FUTURE LIVER REMNANT',
     formula: 'FLR = (V_rem / V_par) × 100%',
     description:
-      'Measures functional remaining parenchyma ratio while excluding non-functional tumor voxels from the denominator.',
+      'Computes healthy remaining liver ratio while excluding non-functional tumour voxels from the denominator.',
   },
 ];
 
@@ -280,5 +282,5 @@ export const COMPETITORS: CompetitorPoint[] = [
   { name: 'Manual 2D PACS viewers', x: 0.16, y: 0.22 },
   { name: 'Offline Python research scripts', x: 0.44, y: 0.34 },
   { name: 'Hospital 3D radiology workstations', x: 0.22, y: 0.74 },
-  { name: 'Generic WebGL mesh viewers', x: 0.78, y: 0.30 },
+  { name: 'Static WebGL 3D mesh viewers', x: 0.78, y: 0.30 },
 ];
