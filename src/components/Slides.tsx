@@ -1612,150 +1612,9 @@ export function Slide07Competition() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 08 — Validation Strategy (5 Scientific Diagram Cards)                */
+/* Slide 08 — Future Direction (Automated Segmentation + Vascular-Aware)      */
 /* -------------------------------------------------------------------------- */
-export function Slide08Validation() {
-  return (
-    <SlideShell
-      num="08"
-      eyebrow="VALIDATION STRATEGY"
-      footnote="Verification suite designed for geometric rigor prior to any clinical research study."
-    >
-      <div className="col-span-12">
-        <Reveal i={0}>
-          <h2
-            className="headline m-0 max-w-none"
-            style={{ fontSize: 'clamp(34px, 4.4cqw, 68px)' }}
-          >
-            Built with Accuracy in Mind.
-          </h2>
-        </Reveal>
-      </div>
-
-      <div className="col-span-12 mt-6 @3xl:mt-7 grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-3 gap-4">
-        <Reveal i={1} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Volume Consistency</h3>
-            <svg viewBox="0 0 280 86" className="w-full h-[76px] mb-2.5">
-              <line x1="16" y1="70" x2="112" y2="70" stroke="rgb(var(--paper) / 0.25)" />
-              <line x1="16" y1="12" x2="16" y2="70" stroke="rgb(var(--paper) / 0.25)" />
-              <line x1="20" y1="66" x2="106" y2="18" stroke="rgb(var(--accent))" strokeWidth="1.4" strokeDasharray="3 3" />
-              <g fill="rgb(var(--paper))" opacity="0.85">
-                <circle cx="32" cy="59" r="2" />
-                <circle cx="46" cy="51" r="2" />
-                <circle cx="58" cy="44" r="2" />
-                <circle cx="72" cy="36" r="2" />
-                <circle cx="86" cy="28" r="2" />
-                <circle cx="98" cy="21" r="2" />
-              </g>
-              <path d="M126 42 L152 42 M146 37 L152 42 L146 47" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
-              <rect x="168" y="29" width="96" height="14" rx="7" fill="rgb(var(--paper) / 0.08)" stroke="rgb(var(--paper) / 0.25)" />
-              <rect x="168" y="29" width="54" height="14" rx="7" fill="rgb(var(--overtime) / 0.55)" />
-              <rect x="222" y="29" width="42" height="14" rx="7" fill="rgb(var(--accent) / 0.75)" />
-              <text x="216" y="62" className="mono fill-muted text-[9.5px]" textAnchor="middle">
-                V_res + V_rem = 100%
-              </text>
-            </svg>
-          </div>
-          <p className="m-0 text-[12px] leading-[1.45] text-muted">
-            Strict voxel conservation verified across all oblique resection plane angles with zero double-counting.
-          </p>
-        </Reveal>
-
-        <Reveal i={2} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Synthetic Shape Testing</h3>
-            <svg viewBox="0 0 280 86" className="w-full h-[76px] mb-2.5">
-              <g stroke="rgb(var(--paper) / 0.7)" fill="rgb(var(--paper) / 0.05)" strokeWidth="1.2">
-                <polygon points="62,12 26,70 98,70" />
-                <line x1="62" y1="12" x2="62" y2="70" strokeDasharray="2 2" />
-              </g>
-              <path d="M118 42 L146 42 M140 37 L146 42 L140 47" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
-              <g stroke="rgb(var(--accent))" fill="rgb(var(--accent) / 0.1)" strokeWidth="1.2" transform="translate(174, 12)">
-                <polygon points="18,8 66,8 78,22 30,22" />
-                <polygon points="30,22 78,22 78,60 30,60" />
-                <polygon points="18,8 30,22 30,60 18,46" />
-              </g>
-            </svg>
-          </div>
-          <p className="m-0 text-[12px] leading-[1.45] text-muted">
-            Benchmarked against closed-form analytical volumes (spheres, cubes, ellipsoids) under arbitrary plane slices.
-          </p>
-        </Reveal>
-
-        <Reveal i={3} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Anisotropic Voxel Spacing</h3>
-            <svg viewBox="0 0 280 86" className="w-full h-[76px] mb-2.5">
-              <line x1="18" y1="70" x2="108" y2="70" stroke="rgb(var(--paper) / 0.25)" />
-              <line x1="18" y1="12" x2="18" y2="70" stroke="rgb(var(--paper) / 0.25)" />
-              <path d="M22 16 Q36 56 102 65" fill="none" stroke="rgb(var(--paper) / 0.72)" strokeWidth="1.3" />
-              <path d="M28 16 Q48 50 102 58" fill="none" stroke="rgb(var(--accent))" strokeWidth="1.3" />
-              <path d="M124 42 L152 42 M146 37 L152 42 L146 47" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
-              <g transform="translate(176, 12)" stroke="rgb(var(--paper) / 0.55)" fill="none" strokeWidth="1">
-                <rect x="0" y="0" width="68" height="58" />
-                <line x1="0" y1="19" x2="68" y2="19" />
-                <line x1="0" y1="39" x2="68" y2="39" />
-                <line x1="17" y1="0" x2="17" y2="58" />
-                <line x1="34" y1="0" x2="34" y2="58" />
-                <line x1="51" y1="0" x2="51" y2="58" />
-              </g>
-            </svg>
-          </div>
-          <p className="m-0 text-[12px] leading-[1.45] text-muted">
-            Preserves physical accuracy when axial pixel spacing differs from thick CT z-axis slices (Δz &gt; Δx, Δy).
-          </p>
-        </Reveal>
-
-        <Reveal i={4} className="rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="m-0 mb-2.5 text-[15px] font-medium text-paper">Tumour Exclusion</h3>
-            <svg viewBox="0 0 280 86" className="w-full h-[76px] mb-2.5">
-              <circle cx="72" cy="43" r="28" fill="rgb(var(--paper) / 0.06)" stroke="rgb(var(--paper) / 0.55)" strokeWidth="1.3" />
-              <circle cx="83" cy="39" r="10.5" fill="rgb(var(--overtime) / 0.45)" stroke="rgb(var(--overtime))" strokeDasharray="3 2" />
-              <path d="M122 43 L150 43 M144 38 L150 43 L144 48" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
-              <circle cx="204" cy="43" r="28" fill="rgb(var(--accent) / 0.14)" stroke="rgb(var(--accent))" strokeWidth="1.3" />
-              <circle cx="215" cy="39" r="10.5" fill="rgb(var(--ink))" stroke="rgb(var(--paper) / 0.35)" strokeDasharray="2 2" />
-            </svg>
-          </div>
-          <p className="m-0 text-[12px] leading-[1.45] text-muted">
-            Boolean mask subtraction excludes non-functional tumour mass from total functional volume and FLR denominators.
-          </p>
-        </Reveal>
-
-        <Reveal i={5} className="@3xl:col-span-2 rounded-2xl border border-rule bg-raised/85 p-4 @3xl:p-5">
-          <div className="grid grid-cols-1 @xl:grid-cols-2 gap-5 items-center h-full">
-            <div>
-              <h3 className="m-0 mb-2 text-[15px] font-medium text-paper">Mesh–Voxel Alignment</h3>
-              <p className="m-0 text-[12px] @3xl:text-[13px] leading-[1.5] text-muted">
-                Guarantees that the 3D resection plane manipulated in Three.js world space maps identically through the NIfTI affine transform matrix into the physical voxel coordinate lattice.
-              </p>
-            </div>
-            <svg viewBox="0 0 260 86" className="w-full h-[82px]">
-              <g transform="translate(18, 8)" stroke="rgb(var(--paper) / 0.28)" fill="none" strokeWidth="0.9">
-                <rect x="0" y="0" width="68" height="68" />
-                <line x1="34" y1="0" x2="34" y2="68" />
-                <line x1="0" y1="34" x2="68" y2="34" />
-                <circle cx="34" cy="34" r="19" stroke="rgb(var(--accent))" strokeWidth="1.35" fill="rgb(var(--accent) / 0.14)" />
-              </g>
-              <path d="M104 42 L134 42 M128 37 L134 42 L128 47" fill="none" stroke="rgb(var(--paper) / 0.45)" strokeWidth="1.3" />
-              <g transform="translate(152, 8)" stroke="rgb(var(--paper) / 0.65)" fill="rgb(var(--paper) / 0.05)" strokeWidth="1.1">
-                <polygon points="44,4 88,19 44,34 0,19" />
-                <polygon points="44,21 88,36 44,51 0,36" stroke="rgb(var(--accent))" fill="rgb(var(--accent) / 0.18)" />
-                <polygon points="44,38 88,53 44,68 0,53" />
-              </g>
-            </svg>
-          </div>
-        </Reveal>
-      </div>
-    </SlideShell>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Slide 09 — Future Direction (Automated Segmentation + Vascular-Aware)      */
-/* -------------------------------------------------------------------------- */
-export function Slide09FutureDirection() {
+export function Slide08FutureDirection() {
   const autoSegPoints = [
     'Move beyond prepared datasets: upload custom patient CT scans directly',
     'Teacher–student training loop to generalize past small labelled datasets (building on FDA 510(k)-cleared AI precedents)',
@@ -1770,7 +1629,7 @@ export function Slide09FutureDirection() {
 
   return (
     <SlideShell
-      num="09"
+      num="08"
       eyebrow="FUTURE DIRECTION"
       footnote="Deliberate scoping: core 3D interaction & voxel volumetry first, followed by AI segmentation & vascular reconstruction."
     >
@@ -1914,9 +1773,9 @@ export function Slide09FutureDirection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 10 — YouTube Demo Walkthrough (Dedicated Video Slide)                */
+/* Slide 09 — YouTube Demo Walkthrough (Dedicated Video Slide)                */
 /* -------------------------------------------------------------------------- */
-export function Slide10DemoVideo() {
+export function Slide09DemoVideo() {
   const { active, isStatic } = useSlideAnimation();
   const embedUrl = useMemo(() => toYouTubeEmbedUrl(DECK_CONFIG.youtubeUrl), []);
 
@@ -1928,7 +1787,7 @@ export function Slide10DemoVideo() {
 
   return (
     <SlideShell
-      num="10"
+      num="09"
       eyebrow="LIVE WALKTHROUGH"
       footnote="Full HD walkthrough video · Watch on YouTube: https://youtu.be/wfvCGta6vrs"
     >
@@ -2014,9 +1873,9 @@ export function Slide10DemoVideo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 11 — Try Now Online (Functional Live App CTA + Website Screenshot)   */
+/* Slide 10 — Try Now Online (Functional Live App CTA + Website Screenshot)   */
 /* -------------------------------------------------------------------------- */
-export function Slide11TryOnline() {
+export function Slide10TryOnline() {
   const [copiedUrl, setCopiedUrl] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -2049,7 +1908,7 @@ export function Slide11TryOnline() {
 
   return (
     <SlideShell
-      num="11"
+      num="10"
       eyebrow="LIVE WEB APPLICATION"
       background={<WindowDeco opacity={0.06} />}
       footnote="Deployed live on Vercel · Research prototype built by Kampung Team (University of Malaya)."
@@ -2159,9 +2018,9 @@ export function Slide11TryOnline() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Slide 12 — Thank You (Dedicated Closing Slide)                             */
+/* Slide 11 — Thank You (Dedicated Closing Slide)                             */
 /* -------------------------------------------------------------------------- */
-export function Slide12ThankYou() {
+export function Slide11ThankYou() {
   const { active, isStatic, runKey } = useSlideAnimation();
   const [copied, setCopied] = useState(false);
 
@@ -2205,7 +2064,7 @@ export function Slide12ThankYou() {
 
   return (
     <SlideShell
-      num="12"
+      num="11"
       eyebrow="THANK YOU"
       background={<WindowDeco opacity={0.05} />}
       bottomSlot={
@@ -2314,9 +2173,8 @@ export const SLIDE_COMPONENTS: React.ComponentType[] = [
   Slide05Architecture,
   Slide06Science,
   Slide07Competition,
-  Slide08Validation,
-  Slide09FutureDirection,
-  Slide10DemoVideo,
-  Slide11TryOnline,
-  Slide12ThankYou,
+  Slide08FutureDirection,
+  Slide09DemoVideo,
+  Slide10TryOnline,
+  Slide11ThankYou,
 ];
